@@ -4,11 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AnimeVerse - Врата в мир аниме (Cloud)</title>
+
+<!-- ========== PWA META TAGS ========== -->
+<meta name="theme-color" content="#1a1a2e">
+<meta name="description" content="Твоя личная коллекция аниме в облаке">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AnimeVerse">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231a1a2e'/%3E%3Ctext x='90' y='120' font-size='100' text-anchor='middle'%3E🎌%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1a2e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎌%3C/text%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-400-normal.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-600-normal.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-700-normal.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-800-normal.css" rel="stylesheet">
+
 <style>
 :root {
   --primary: #ff6b6b;
@@ -84,13 +96,6 @@ body {
   50% { transform: translateY(-30px) rotate(5deg); }
 }
 
-.glass-effect {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-}
-
 .gradient-text {
   background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #a8e6cf);
   -webkit-background-clip: text;
@@ -106,7 +111,6 @@ body {
 .page { display: none; }
 .page.active { display: block; }
 
-/* ========== РЕГИСТРАЦИЯ / ВХОД ========== */
 .anime-verse {
   min-height: 100vh;
   display: flex;
@@ -150,7 +154,6 @@ body {
   font-size: 16px;
 }
 
-/* Cloud индикатор */
 .cloud-status {
   display: flex;
   align-items: center;
@@ -176,7 +179,6 @@ body {
   50% { opacity: 0.5; transform: scale(1.3); }
 }
 
-/* Tabs */
 .auth-tabs {
   display: flex;
   gap: 10px;
@@ -281,22 +283,6 @@ body {
   transform: scale(1.05);
 }
 
-.birthdate-picker {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
-}
-.neon-select {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid #e0e0e0;
-  border-radius: 50px;
-  font-size: 14px;
-  background: white;
-  cursor: pointer;
-  color: var(--text-primary);
-}
-
 .futuristic-checkbox { margin: 20px 0; }
 .checkbox-label {
   display: flex;
@@ -320,6 +306,7 @@ body {
   font-size: 14px;
 }
 .checkbox-text { color: var(--text-primary); font-size: 14px; }
+.checkbox-text a { color: var(--primary); text-decoration: none; }
 
 .anime-btn {
   position: relative;
@@ -343,10 +330,6 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
 }
-.anime-btn-primary:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
 .anime-btn-secondary { background: var(--dark); color: white; }
 .anime-btn-link {
   background: none;
@@ -361,7 +344,57 @@ body {
 }
 .form-footer { text-align: center; margin-top: 20px; }
 
-/* ========== ГЛАВНАЯ СТРАНИЦА ========== */
+.anime-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+}
+.anime-modal-content {
+  background: white;
+  margin: 5% auto;
+  padding: 40px;
+  border-radius: 30px;
+  width: 90%;
+  max-width: 800px;
+  position: relative;
+  animation: slideUp 0.4s ease;
+  color: var(--text-primary);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.close {
+  position: absolute;
+  right: 25px; top: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #999;
+  z-index: 10;
+}
+.close:hover { color: var(--primary); }
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  margin: 10px 0;
+}
+.rule-number {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* ========== ГЛАВНАЯ ========== */
 .anime-verse-main { padding: 20px; }
 .anime-container { max-width: 1400px; margin: 0 auto; }
 
@@ -377,6 +410,8 @@ body {
   max-width: 1400px;
   margin-left: auto;
   margin-right: auto;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 .nav-logo {
   display: flex;
@@ -403,6 +438,7 @@ body {
   flex: 1;
   max-width: 500px;
   margin: 0 20px;
+  min-width: 200px;
 }
 .nav-search input {
   width: 100%;
@@ -437,7 +473,10 @@ body {
   border-radius: 10px;
   transition: width 0.5s ease;
 }
+
+/* ========== АВАТАРКА ========== */
 .user-avatar {
+  position: relative;
   width: 45px; height: 45px;
   border-radius: 50%;
   border: 3px solid var(--primary);
@@ -447,18 +486,137 @@ body {
   justify-content: center;
   font-size: 22px;
   cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s;
 }
-.logout-btn {
-  background: rgba(255,107,107,0.2);
-  border: 1px solid var(--primary);
-  color: white;
-  padding: 8px 15px;
+.user-avatar:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-neon);
+}
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-upload-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 16px;
+}
+.user-avatar:hover .avatar-upload-overlay {
+  opacity: 1;
+}
+#avatar-input { display: none; }
+
+/* ========== МОДАЛКА АВАТАРА ========== */
+.avatar-modal {
+  display: none;
+  position: fixed;
+  z-index: 1001;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+}
+.avatar-modal.active { display: flex; }
+.avatar-modal-content {
+  background: white;
+  border-radius: 30px;
+  padding: 30px;
+  max-width: 400px;
+  width: 90%;
+  color: var(--text-primary);
+  animation: slideUp 0.3s ease;
+}
+.avatar-modal-content h3 {
+  margin-bottom: 20px;
+  color: var(--primary);
+  text-align: center;
+}
+.avatar-preview {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  overflow: hidden;
+  border: 4px solid var(--primary);
+}
+.avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.avatar-actions button {
+  padding: 10px 20px;
+  border: none;
   border-radius: 50px;
   cursor: pointer;
-  font-size: 12px;
+  font-weight: 600;
   font-family: inherit;
+  font-size: 14px;
+  transition: all 0.3s;
 }
-.logout-btn:hover { background: var(--primary); }
+.avatar-btn-upload {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+.avatar-btn-remove {
+  background: #ff6b6b;
+  color: white;
+}
+.avatar-btn-cancel {
+  background: #e0e0e0;
+  color: var(--text-primary);
+}
+
+/* ========== КНОПКА УСТАНОВКИ PWA ========== */
+.install-pwa-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-neon);
+  z-index: 99;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  animation: pulse 2s infinite;
+}
+.install-pwa-btn.visible {
+  display: flex;
+}
+.install-pwa-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+}
 
 .hero-section {
   display: flex;
@@ -644,53 +802,7 @@ body {
   flex-wrap: wrap;
 }
 
-/* ========== ОЗВУЧКА - ЧИПСЫ ========== */
-.voice-chips-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-.voice-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  color: white;
-  font-size: 13px;
-  user-select: none;
-}
-.voice-chip:hover {
-  background: rgba(255,255,255,0.15);
-  border-color: var(--secondary);
-}
-.voice-chip.selected {
-  background: linear-gradient(135deg, var(--secondary), #1dd1a1);
-  border-color: transparent;
-  box-shadow: var(--shadow-neon-blue);
-  color: white;
-  font-weight: 600;
-}
-.voice-chip .voice-icon {
-  font-size: 16px;
-}
-.voice-chip .voice-check {
-  display: none;
-  font-size: 12px;
-}
-.voice-chip.selected .voice-check {
-  display: inline;
-}
-
-/* Кастомный выбор озвучки - выпадающий список */
-.voice-selector-wrapper {
-  position: relative;
-}
+.voice-selector-wrapper { position: relative; }
 .voice-selector-toggle {
   width: 100%;
   padding: 12px 15px;
@@ -706,9 +818,7 @@ body {
   transition: all 0.3s;
   font-family: inherit;
 }
-.voice-selector-toggle:hover {
-  border-color: var(--secondary);
-}
+.voice-selector-toggle:hover { border-color: var(--secondary); }
 .voice-selector-toggle.open {
   border-color: var(--secondary);
   border-radius: 20px 20px 10px 10px;
@@ -717,8 +827,7 @@ body {
   display: none;
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
+  left: 0; right: 0;
   background: rgba(26, 26, 46, 0.98);
   backdrop-filter: blur(20px);
   border: 2px solid var(--secondary);
@@ -749,11 +858,7 @@ body {
   font-family: inherit;
 }
 .voice-search::placeholder { color: rgba(255,255,255,0.4); }
-.voice-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
+.voice-list { display: flex; flex-direction: column; gap: 5px; }
 .voice-option {
   padding: 10px 15px;
   border-radius: 10px;
@@ -764,42 +869,19 @@ body {
   transition: all 0.2s;
   font-size: 14px;
 }
-.voice-option:hover {
-  background: rgba(255,255,255,0.1);
-}
+.voice-option:hover { background: rgba(255,255,255,0.1); }
 .voice-option.selected {
   background: linear-gradient(135deg, rgba(78,205,196,0.2), rgba(29,209,161,0.2));
   color: var(--secondary);
   font-weight: 600;
 }
-.voice-option-icon {
-  font-size: 18px;
-}
-.voice-option-info {
-  flex: 1;
-}
-.voice-option-name {
-  display: block;
-  font-weight: 600;
-}
-.voice-option-desc {
-  display: block;
-  font-size: 11px;
-  opacity: 0.6;
-}
-.voice-option-check {
-  opacity: 0;
-  color: var(--secondary);
-}
-.voice-option.selected .voice-option-check {
-  opacity: 1;
-}
-.selected-voices-display {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-}
+.voice-option-icon { font-size: 18px; }
+.voice-option-info { flex: 1; }
+.voice-option-name { display: block; font-weight: 600; }
+.voice-option-desc { display: block; font-size: 11px; opacity: 0.6; }
+.voice-option-check { opacity: 0; color: var(--secondary); }
+.voice-option.selected .voice-option-check { opacity: 1; }
+.selected-voices-display { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .selected-voice-tag {
   display: inline-flex;
   align-items: center;
@@ -815,15 +897,9 @@ body {
   opacity: 0.7;
   font-size: 14px;
 }
-.selected-voice-tag .remove-voice:hover {
-  opacity: 1;
-}
+.selected-voice-tag .remove-voice:hover { opacity: 1; }
 
-.rating-stars {
-  display: flex;
-  gap: 5px;
-  font-size: 24px;
-}
+.rating-stars { display: flex; gap: 5px; font-size: 24px; }
 .rating-stars span {
   cursor: pointer;
   transition: transform 0.2s;
@@ -832,11 +908,7 @@ body {
 }
 .rating-stars span:hover { transform: scale(1.2); }
 
-.genre-tags-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+.genre-tags-container { display: flex; flex-wrap: wrap; gap: 8px; }
 .genre-tag {
   display: inline-block;
   padding: 8px 16px;
@@ -952,11 +1024,7 @@ body {
   border-radius: 50px;
   font-size: 12px;
 }
-.anime-grid {
-  padding: 15px;
-  max-height: 600px;
-  overflow-y: auto;
-}
+.anime-grid { padding: 15px; max-height: 600px; overflow-y: auto; }
 
 .anime-card {
   background: rgba(255, 255, 255, 0.05);
@@ -1015,9 +1083,7 @@ body {
   font-size: 12px;
   margin-top: 5px;
 }
-.anime-card-info .anime-link:hover {
-  background: #ff5252;
-}
+.anime-card-info .anime-link:hover { background: #ff5252; }
 .anime-card .genre-tag-small {
   display: inline-block;
   background: rgba(255,255,255,0.1);
@@ -1051,11 +1117,7 @@ body {
   background: rgba(255,255,255,0.05);
   border-radius: 10px;
 }
-.anime-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
+.anime-actions { display: flex; gap: 8px; margin-top: 12px; }
 .anime-actions button {
   flex: 1;
   padding: 6px;
@@ -1085,13 +1147,8 @@ body {
   margin: 30px auto;
   max-width: 1400px;
 }
-.empty-state p:first-child {
-  font-size: 24px;
-  margin-bottom: 10px;
-}
-.empty-state p:last-child {
-  color: rgba(255,255,255,0.6);
-}
+.empty-state p:first-child { font-size: 24px; margin-bottom: 10px; }
+.empty-state p:last-child { color: rgba(255,255,255,0.6); }
 
 .load-more-btn {
   display: block;
@@ -1223,56 +1280,6 @@ body {
   font-size: 12px;
 }
 
-.anime-modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(5px);
-}
-.anime-modal-content {
-  background: white;
-  margin: 5% auto;
-  padding: 40px;
-  border-radius: 30px;
-  width: 90%;
-  max-width: 800px;
-  position: relative;
-  animation: slideUp 0.4s ease;
-  color: var(--text-primary);
-  max-height: 80vh;
-  overflow-y: auto;
-}
-@keyframes slideUp {
-  from { transform: translateY(50px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-.close {
-  position: absolute;
-  right: 25px; top: 20px;
-  font-size: 30px;
-  cursor: pointer;
-  color: #999;
-  z-index: 10;
-}
-.close:hover { color: var(--primary); }
-.rule-item {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 15px;
-  background: #f8f9fa;
-  border-radius: 15px;
-  margin: 10px 0;
-}
-.rule-number {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--primary);
-}
-
 .anime-detail { padding: 20px; color: var(--text-primary); }
 .anime-detail h2 { color: var(--primary); margin-bottom: 20px; }
 .anime-detail p { margin: 10px 0; line-height: 1.6; }
@@ -1284,38 +1291,6 @@ body {
 .custom-scroll::-webkit-scrollbar-thumb { background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 10px; }
 
 #cancel-edit { display: none; }
-
-.epic-notification {
-  position: fixed;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: white;
-  padding: 40px;
-  border-radius: 30px;
-  text-align: center;
-  z-index: 2000;
-  animation: epicPop 0.5s ease;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-@keyframes epicPop {
-  0% { transform: translate(-50%, -50%) scale(0); }
-  70% { transform: translate(-50%, -50%) scale(1.1); }
-  100% { transform: translate(-50%, -50%) scale(1); }
-}
-.epic-notification .notification-icon {
-  font-size: 64px;
-  display: block;
-  margin-bottom: 20px;
-}
-.epic-notification h2 { font-size: 28px; margin-bottom: 10px; }
-.epic-notification p { font-size: 18px; opacity: 0.9; }
-.epic-notification.fade-out {
-  animation: fadeOut 0.5s ease forwards;
-}
-@keyframes fadeOut {
-  to { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
-}
 
 .custom-notification {
   position: fixed;
@@ -1335,7 +1310,6 @@ body {
   to { transform: translateX(0); opacity: 1; }
 }
 
-/* Индикатор загрузки */
 .loading-overlay {
   position: fixed;
   top: 0; left: 0;
@@ -1357,15 +1331,9 @@ body {
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-.loading-text {
-  color: white;
-  font-size: 18px;
-}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: white; font-size: 18px; }
 
-/* Конфиг модалка */
 .config-info {
   background: #fff3cd;
   border: 1px solid #ffc107;
@@ -1398,10 +1366,9 @@ body {
   .dashboard-grid { grid-template-columns: 1fr; }
   .anime-columns { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
-  .birthdate-picker { grid-template-columns: 1fr; }
   .nav-user { width: 100%; justify-content: space-between; flex-wrap: wrap; }
   .random-anime-widget { bottom: 80px; right: 10px; width: 200px; }
-  .epic-notification { width: 90%; padding: 30px 20px; }
+  .install-pwa-btn { bottom: 80px; left: 10px; font-size: 12px; padding: 10px 15px; }
 }
 </style>
 </head>
@@ -1416,13 +1383,31 @@ body {
   <div class="character dragon">🐉</div>
 </div>
 
-<!-- Индикатор загрузки -->
 <div class="loading-overlay" id="loading-overlay">
   <div class="loading-spinner"></div>
   <div class="loading-text" id="loading-text">Подключение к облаку...</div>
 </div>
 
-<!-- ==================== СТРАНИЦА АВТОРИЗАЦИИ ==================== -->
+<!-- ========== КНОПКА УСТАНОВКИ PWA ========== -->
+<button class="install-pwa-btn" id="install-pwa-btn">
+  📱 Установить приложение
+</button>
+
+<!-- ========== МОДАЛКА АВАТАРА ========== -->
+<div class="avatar-modal" id="avatar-modal">
+  <div class="avatar-modal-content">
+    <h3>🎭 Твой аватар</h3>
+    <div class="avatar-preview" id="avatar-preview">🎭</div>
+    <div class="avatar-actions">
+      <button class="avatar-btn-upload" id="avatar-upload-btn">📷 Загрузить фото</button>
+      <button class="avatar-btn-remove" id="avatar-remove-btn">🗑️ Удалить</button>
+      <button class="avatar-btn-cancel" id="avatar-cancel-btn">✖ Закрыть</button>
+    </div>
+    <input type="file" id="avatar-file-input" accept="image/*" style="display:none">
+  </div>
+</div>
+
+<!-- ========== СТРАНИЦА АВТОРИЗАЦИИ ========== -->
 <div id="page-register" class="page active">
   <div class="anime-verse">
     <div class="anime-reg-container">
@@ -1449,7 +1434,6 @@ body {
           <button class="auth-tab" data-tab="register">✨ Регистрация</button>
         </div>
 
-        <!-- Форма входа -->
         <form id="login-form">
           <div class="form-group">
             <div class="floating-label">
@@ -1473,7 +1457,6 @@ body {
           </div>
         </form>
 
-        <!-- Форма регистрации -->
         <form id="registration-form" style="display:none">
           <div class="form-group">
             <div class="floating-label">
@@ -1537,7 +1520,7 @@ body {
   </div>
 </div>
 
-<!-- ==================== ГЛАВНАЯ СТРАНИЦА ==================== -->
+<!-- ========== ГЛАВНАЯ ========== -->
 <div id="page-main" class="page">
   <div class="anime-verse-main">
     <div class="anime-container">
@@ -1559,7 +1542,10 @@ body {
             <span class="level-badge">LVL 1</span>
             <div class="exp-bar"><div class="exp-fill" style="width:0%"></div></div>
           </div>
-          <div class="user-avatar" title="Твой аватар">🎭</div>
+          <div class="user-avatar" id="user-avatar" title="Нажми чтобы изменить аватар">
+            🎭
+            <div class="avatar-upload-overlay">📷</div>
+          </div>
           <button class="logout-btn" id="logout-btn">🚪 Выйти</button>
         </div>
       </nav>
@@ -1569,18 +1555,9 @@ body {
           <h1 class="hero-title gradient-text" id="hero-greeting">Добро пожаловать!</h1>
           <p class="hero-subtitle">Твоя коллекция синхронизирована в облаке ☁️</p>
           <div class="hero-stats">
-            <div class="hero-stat">
-              <span class="stat-number" id="total-hours">0</span>
-              <span class="stat-label">Часов</span>
-            </div>
-            <div class="hero-stat">
-              <span class="stat-number" id="total-episodes">0</span>
-              <span class="stat-label">Эпизодов</span>
-            </div>
-            <div class="hero-stat">
-              <span class="stat-number" id="total-anime-header">0</span>
-              <span class="stat-label">Тайтлов</span>
-            </div>
+            <div class="hero-stat"><span class="stat-number" id="total-hours">0</span><span class="stat-label">Часов</span></div>
+            <div class="hero-stat"><span class="stat-number" id="total-episodes">0</span><span class="stat-label">Эпизодов</span></div>
+            <div class="hero-stat"><span class="stat-number" id="total-anime-header">0</span><span class="stat-label">Тайтлов</span></div>
           </div>
         </div>
         <div class="hero-character">⚔️</div>
@@ -1632,7 +1609,6 @@ body {
               <input type="text" id="anime-title-en" placeholder="Shingeki no Kyojin">
             </div>
           </div>
-
           <div class="form-row">
             <div class="form-group-main">
               <label>🔗 Ссылка на просмотр</label>
@@ -1643,7 +1619,6 @@ body {
               <input type="text" id="anime-studio" placeholder="MAPPA">
             </div>
           </div>
-
           <div class="form-row">
             <div class="form-group-main">
               <label>📅 Год</label>
@@ -1655,7 +1630,6 @@ body {
             </div>
           </div>
 
-          <!-- ========== ОЗВУЧКА ========== -->
           <div class="form-group-main">
             <label>🎙️ Озвучка (можно выбрать несколько)</label>
             <div class="voice-selector-wrapper">
@@ -1790,1347 +1764,1532 @@ body {
   </div>
 </div>
 
-<!-- ==================== FIREBASE SDK ==================== -->
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
 <script>
-  // ============================================================
-  // 🔥 FIREBASE КОНФИГУРАЦИЯ
-  // ============================================================
-  const firebaseConfig = {
-    apiKey: "AIzaSyAkoCaEgLtVmdW49aeFMpygaqbY_eZDOwg",
-    authDomain: "ssylki-2b497.firebaseapp.com",
-    projectId: "ssylki-2b497",
-    storageBucket: "ssylki-2b497.firebasestorage.app",
-    messagingSenderId: "589004820173",
-    appId: "1:589004820173:web:fce77e0b132590f0236384",
-    measurementId: "G-L0YQG4P9H2"
+// ============================================================
+// 🔥 FIREBASE КОНФИГ (ЗАМЕНИТЕ НА СВОЙ!)
+// ============================================================
+// Внимание: в продакшене НЕ храните ключи в коде клиента.
+// Используйте переменные окружения или Firebase App Check.
+// Для демонстрации оставлены примеры, но вы должны заменить их
+// на реальные ключи из вашего проекта Firebase.
+const firebaseConfig = {
+  apiKey: "AIzaSyAkoCaEgLtVmdW49aeFMpygaqbY_eZDOwg",
+  authDomain: "ssylki-2b497.firebaseapp.com",
+  projectId: "ssylki-2b497",
+  storageBucket: "ssylki-2b497.firebasestorage.app",
+  messagingSenderId: "589004820173",
+  appId: "1:589004820173:web:fce77e0b132590f0236384",
+  measurementId: "G-L0YQG4P9H2"
+};
+
+let firebaseApp = null, firebaseAuth = null, firebaseDb = null;
+let isFirebaseConfigured = false;
+
+try {
+  if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")) {
+    firebaseApp = firebase.initializeApp(firebaseConfig);
+    firebaseAuth = firebase.auth();
+    firebaseDb = firebase.firestore();
+    isFirebaseConfigured = true;
+    console.log('✅ Firebase инициализирован');
+  }
+} catch (e) {
+  console.error('❌ Ошибка Firebase:', e);
+}
+
+// ============================================================
+// 📱 PWA - УСТАНОВКА НА ГЛАВНЫЙ ЭКРАН
+// ============================================================
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById('install-pwa-btn');
+
+// Генерация manifest.json на лету
+const manifestData = {
+  name: 'AnimeVerse - Врата в мир аниме',
+  short_name: 'AnimeVerse',
+  description: 'Твоя личная коллекция аниме в облаке',
+  start_url: '.',
+  display: 'standalone',
+  background_color: '#1a1a2e',
+  theme_color: '#ff6b6b',
+  orientation: 'portrait',
+  icons: [
+    {
+      src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231a1a2e'/%3E%3Ctext x='96' y='130' font-size='110' text-anchor='middle'%3E🎌%3C/text%3E%3C/svg%3E",
+      sizes: '192x192',
+      type: 'image/svg+xml',
+      purpose: 'any maskable'
+    },
+    {
+      src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%231a1a2e'/%3E%3Ctext x='256' y='350' font-size='280' text-anchor='middle'%3E🎌%3C/text%3E%3C/svg%3E",
+      sizes: '512x512',
+      type: 'image/svg+xml',
+      purpose: 'any maskable'
+    }
+  ]
+};
+
+const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+const manifestURL = URL.createObjectURL(manifestBlob);
+const manifestLink = document.createElement('link');
+manifestLink.rel = 'manifest';
+manifestLink.href = manifestURL;
+document.head.appendChild(manifestLink);
+
+// Service Worker для PWA (inline через Blob)
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    self.addEventListener('install', (e) => {
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', (e) => {
+      e.waitUntil(clients.claim());
+    });
+    self.addEventListener('fetch', (e) => {
+      e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    });
+  `;
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swURL = URL.createObjectURL(swBlob);
+  
+  navigator.serviceWorker.register(swURL).then((reg) => {
+    console.log('✅ Service Worker зарегистрирован');
+  }).catch((err) => {
+    console.warn('⚠️ Service Worker не зарегистрирован:', err);
+  });
+}
+
+// Обработка события beforeinstallprompt
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  installBtn.classList.add('visible');
+  console.log('📱 PWA установка доступна');
+});
+
+// Клик по кнопке установки
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) {
+    showInstallInstructions();
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  const { outcome } = await deferredInstallPrompt.userChoice;
+  if (outcome === 'accepted') {
+    showNotification('✅ Приложение установлено!');
+  }
+  deferredInstallPrompt = null;
+  installBtn.classList.remove('visible');
+});
+
+function showInstallInstructions() {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isAndroid = /Android/.test(navigator.userAgent);
+  let message = '';
+  if (isIOS) {
+    message = '📱 Для установки на iPhone/iPad:\n\n1. Нажми кнопку "Поделиться" (квадрат со стрелкой)\n2. Выбери "На экран Домой"\n3. Нажми "Добавить"';
+  } else if (isAndroid) {
+    message = '📱 Для установки на Android:\n\n1. Нажми меню браузера (⋮)\n2. Выбери "Добавить на главный экран"\n3. Подтверди установку';
+  } else {
+    message = '📱 Для установки на ПК:\n\n1. Нажми на иконку установки в адресной строке браузера\n2. Или: Меню → "Установить приложение"';
+  }
+  alert(message);
+}
+
+// ============================================================
+// 🎭 АВАТАРКА
+// ============================================================
+const avatarModal = document.getElementById('avatar-modal');
+const avatarPreview = document.getElementById('avatar-preview');
+const userAvatar = document.getElementById('user-avatar');
+const avatarFileInput = document.getElementById('avatar-file-input');
+
+function loadAvatar() {
+  const saved = localStorage.getItem('userAvatar');
+  if (saved) {
+    avatarPreview.innerHTML = `<img src="${saved}" alt="Аватар">`;
+    userAvatar.innerHTML = `<img src="${saved}" alt="Аватар"><div class="avatar-upload-overlay">📷</div>`;
+  } else {
+    avatarPreview.innerHTML = '🎭';
+    userAvatar.innerHTML = '🎭<div class="avatar-upload-overlay">📷</div>';
+  }
+}
+
+function saveAvatar(base64) {
+  localStorage.setItem('userAvatar', base64);
+  loadAvatar();
+  showNotification('✅ Аватар сохранён!');
+}
+
+function removeAvatar() {
+  localStorage.removeItem('userAvatar');
+  loadAvatar();
+  showNotification('🗑️ Аватар удалён');
+  avatarModal.classList.remove('active');
+}
+
+// Открытие модалки аватара
+userAvatar.addEventListener('click', () => {
+  avatarModal.classList.add('active');
+});
+
+// Закрытие модалки
+document.getElementById('avatar-cancel-btn').addEventListener('click', () => {
+  avatarModal.classList.remove('active');
+});
+
+// Кнопка загрузки
+document.getElementById('avatar-upload-btn').addEventListener('click', () => {
+  avatarFileInput.click();
+});
+
+// Выбор файла
+avatarFileInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    showNotification('❌ Выбери изображение!', 'error');
+    return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    showNotification('⚠️ Файл слишком большой (макс. 2MB)!', 'error');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const base64 = ev.target.result;
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const size = 200;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const compressed = canvas.toDataURL('image/jpeg', 0.8);
+      saveAvatar(compressed);
+      avatarModal.classList.remove('active');
+    };
+    img.src = base64;
   };
-  
-  let firebaseApp = null, firebaseAuth = null, firebaseDb = null;
-  let isFirebaseConfigured = false;
-  
-  try {
-    if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")) {
-      firebaseApp = firebase.initializeApp(firebaseConfig);
-      firebaseAuth = firebase.auth();
-      firebaseDb = firebase.firestore();
-      isFirebaseConfigured = true;
-      console.log('✅ Firebase инициализирован');
-    }
-  } catch (e) {
-    console.error('❌ Ошибка Firebase:', e);
+  reader.readAsDataURL(file);
+  avatarFileInput.value = '';
+});
+
+// Удаление аватара
+document.getElementById('avatar-remove-btn').addEventListener('click', removeAvatar);
+
+// Закрытие по клику вне модалки
+avatarModal.addEventListener('click', (e) => {
+  if (e.target === avatarModal) {
+    avatarModal.classList.remove('active');
   }
-  
-  // ============================================================
-  // ☁️ FIREBASE SERVICE (ИСПРАВЛЕННЫЙ)
-  // ============================================================
-  class FirebaseService {
-    constructor() {
-      this.isAvailable = isFirebaseConfigured && firebaseAuth && firebaseDb;
-      this.currentUser = null;
-      this.unsubscribe = null;
-    }
-  
-    async register(email, password, userData) {
-      if (!this.isAvailable) throw new Error('Firebase не настроен');
-      const cred = await firebaseAuth.createUserWithEmailAndPassword(email, password);
-      await cred.user.updateProfile({ displayName: userData.username });
-      // Создаём документ пользователя с пустой коллекцией
-      await firebaseDb.collection('users').doc(cred.user.uid).set({
-        username: userData.username,
-        email: email,
-        favoriteGenre: userData.favoriteGenre || 'shonen',
-        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-        anime: []
+});
+
+// Загружаем аватар при старте
+loadAvatar();
+
+// ============================================================
+// ☁️ FIREBASE SERVICE
+// ============================================================
+class FirebaseService {
+  constructor() {
+    this.isAvailable = isFirebaseConfigured && firebaseAuth && firebaseDb;
+    this.currentUser = null;
+    this.unsubscribe = null;
+  }
+
+  async register(email, password, userData) {
+    if (!this.isAvailable) throw new Error('Firebase не настроен');
+    const cred = await firebaseAuth.createUserWithEmailAndPassword(email, password);
+    await cred.user.updateProfile({ displayName: userData.username });
+    await firebaseDb.collection('users').doc(cred.user.uid).set({
+      username: userData.username,
+      email: email,
+      favoriteGenre: userData.favoriteGenre || 'shonen',
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      anime: []
+    }, { merge: true });
+    return cred.user;
+  }
+
+  async login(email, password) {
+    if (!this.isAvailable) throw new Error('Firebase не настроен');
+    const cred = await firebaseAuth.signInWithEmailAndPassword(email, password);
+    return cred.user;
+  }
+
+  async logout() {
+    if (!this.isAvailable) return;
+    if (this.unsubscribe) this.unsubscribe();
+    await firebaseAuth.signOut();
+  }
+
+  onAuthStateChanged(callback) {
+    if (!this.isAvailable) return;
+    firebaseAuth.onAuthStateChanged((user) => {
+      this.currentUser = user;
+      callback(user);
+    });
+  }
+
+  subscribeToAnime(callback) {
+    if (!this.isAvailable || !this.currentUser) return;
+    if (this.unsubscribe) this.unsubscribe();
+    
+    this.unsubscribe = firebaseDb
+      .collection('users')
+      .doc(this.currentUser.uid)
+      .onSnapshot((doc) => {
+        if (doc.exists) {
+          const data = doc.data();
+          console.log('📥 Получено из облака:', (data.anime || []).length, 'тайтлов');
+          callback(data.anime || []);
+        } else {
+          firebaseDb.collection('users').doc(this.currentUser.uid).set({
+            anime: [],
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+          callback([]);
+        }
+      }, (error) => {
+        console.error('❌ Ошибка подписки Firestore:', error);
+        if (error.code === 'permission-denied') {
+          alert('⚠️ Ошибка доступа к Firestore!\n\nНастрой правила безопасности.');
+        }
+      });
+  }
+
+  async saveAnime(animeList) {
+    if (!this.isAvailable || !this.currentUser) return false;
+    try {
+      await firebaseDb.collection('users').doc(this.currentUser.uid).set({
+        anime: animeList,
+        lastSync: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
-      return cred.user;
-    }
-  
-    async login(email, password) {
-      if (!this.isAvailable) throw new Error('Firebase не настроен');
-      const cred = await firebaseAuth.signInWithEmailAndPassword(email, password);
-      return cred.user;
-    }
-  
-    async logout() {
-      if (!this.isAvailable) return;
-      if (this.unsubscribe) this.unsubscribe();
-      await firebaseAuth.signOut();
-    }
-  
-    onAuthStateChanged(callback) {
-      if (!this.isAvailable) return;
-      firebaseAuth.onAuthStateChanged((user) => {
-        this.currentUser = user;
-        callback(user);
-      });
-    }
-  
-    subscribeToAnime(callback) {
-      if (!this.isAvailable || !this.currentUser) return;
-      if (this.unsubscribe) this.unsubscribe();
-      
-      this.unsubscribe = firebaseDb
-        .collection('users')
-        .doc(this.currentUser.uid)
-        .onSnapshot((doc) => {
-          if (doc.exists) {
-            const data = doc.data();
-            console.log('📥 Получено из облака:', (data.anime || []).length, 'тайтлов');
-            callback(data.anime || []);
-          } else {
-            console.log('⚠️ Документ не найден, создаём...');
-            // Создаём документ если его нет
-            firebaseDb.collection('users').doc(this.currentUser.uid).set({
-              anime: [],
-              createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
-            callback([]);
-          }
-        }, (error) => {
-          console.error('❌ Ошибка подписки Firestore:', error);
-          // Если ошибка прав доступа — показываем пользователю
-          if (error.code === 'permission-denied') {
-            alert(' Ошибка доступа к Firestore!\n\nНужно настроить правила безопасности.\nСмотри инструкцию в коде.');
-          }
-        });
-    }
-  
-    // ✅ ИСПРАВЛЕНО: используем set() с merge вместо update()
-    async saveAnime(animeList) {
-      if (!this.isAvailable || !this.currentUser) return false;
-      try {
-        await firebaseDb.collection('users').doc(this.currentUser.uid).set({
-          anime: animeList,
-          lastSync: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-        console.log('✅ Сохранено в облако:', animeList.length, 'тайтлов');
-        return true;
-      } catch (e) {
-        console.error('❌ Ошибка сохранения:', e);
-        if (e.code === 'permission-denied') {
-          alert('❌ Нет прав на запись в Firestore!\nНастрой правила безопасности (смотри инструкцию).');
-        }
-        return false;
+      console.log('✅ Сохранено в облако:', animeList.length, 'тайтлов');
+      return true;
+    } catch (e) {
+      console.error('❌ Ошибка сохранения:', e);
+      if (e.code === 'permission-denied') {
+        alert('❌ Нет прав на запись в Firestore!\nНастрой правила безопасности.');
       }
-    }
-  
-    async replaceAnime(animeList) {
-      return this.saveAnime(animeList);
+      return false;
     }
   }
-  
-  const firebaseService = new FirebaseService();
-  
-  // ============================================================
-  // 🎙️ БАЗА ОЗВУЧЕК
-  // ============================================================
-  const VOICE_DATABASE = [
-    { id: 'anilibria', name: 'AniLibria', icon: '🟢', desc: 'Самая популярная' },
-    { id: 'anidub', name: 'AniDUB', icon: '🔵', desc: 'Классика' },
-    { id: 'jam', name: 'JAM Club', icon: '🟡', desc: 'Команда JAM' },
-    { id: 'sovetromantica', name: 'SovetRomantica', icon: '🔴', desc: 'Качественная озвучка' },
-    { id: 'animedia', name: 'Animedia', icon: '🟣', desc: 'Старая школа' },
-    { id: 'shiza', name: 'Shiza Project', icon: '🟠', desc: 'Shiza Project' },
-    { id: 'reanimedia', name: 'ReAnimedia', icon: '', desc: 'ReAnimedia' },
-    { id: 'animegrot', name: 'AnimeGrot', icon: '🟤', desc: 'AnimeGrot' },
-    { id: 'darkholme', name: 'DarkHolme', icon: '⚫', desc: 'DarkHolme' },
-    { id: 'anivost', name: 'AniVost', icon: '🔷', desc: 'AniVost' },
-    { id: 'anistar', name: 'AniStar', icon: '⭐', desc: 'AniStar' },
-    { id: 'neon_studio', name: 'Neon Studio', icon: '💜', desc: 'Neon Studio' },
-    { id: 'high_quality', name: 'High Quality', icon: '💎', desc: 'HQ озвучка' },
-    { id: 'animevost_org', name: 'AnimeVost', icon: '🔶', desc: 'AnimeVost.org' },
-    { id: 'sovet_english', name: 'English Sub', icon: '🇬🇧', desc: 'Английские субтитры' },
-    { id: 'japanese_original', name: 'Оригинал (JP)', icon: '🇯🇵', desc: 'Японская дорожка' },
-    { id: 'russian_sub', name: 'Русские субтитры', icon: '📝', desc: 'Субтитры на русском' },
-    { id: 'malevoice', name: 'Мужская озвучка', icon: '🎤', desc: 'Мужской голос' },
-    { id: 'femalevoice', name: 'Женская озвучка', icon: '🎙️', desc: 'Женский голос' },
-    { id: 'other', name: 'Другая', icon: '', desc: 'Неизвестная студия' }
-  ];
-  
-  // ============================================================
-  // 🎌 АВТОРИЗАЦИЯ
-  // ============================================================
-  class AuthManager {
-    constructor() {
-      this.loginForm = document.getElementById('login-form');
-      this.registerForm = document.getElementById('registration-form');
-      this.tabs = document.querySelectorAll('.auth-tab');
-      this.rulesModal = document.getElementById('rules-modal');
-      this.isGuestMode = false;
-      this.init();
-    }
-  
-    init() {
-      this.setupTabs();
-      this.setupModal();
-      this.setupPasswordStrength();
-      this.bindEvents();
-      this.updateCloudStatus();
-  
-      if (firebaseService.isAvailable) {
-        firebaseService.onAuthStateChanged((user) => {
-          if (user) {
-            console.log(' Авто-вход через Firebase:', user.email);
-            this.goToMain(user);
-          }
-        });
-      } else {
-        document.getElementById('config-info').style.display = 'block';
-        document.getElementById('cloud-status-text').textContent = '️ Firebase не настроен';
-        document.getElementById('cloud-dot').classList.add('error');
-      }
-    }
-  
-    updateCloudStatus() {
-      const statusText = document.getElementById('cloud-status-text');
-      const dot = document.getElementById('cloud-dot');
-      if (firebaseService.isAvailable) {
-        statusText.textContent = '✅ Облако подключено';
-        dot.classList.add('connected');
-      } else {
-        statusText.textContent = '⚠️ Только локальный режим';
-        dot.classList.add('error');
-      }
-    }
-  
-    setupTabs() {
-      this.tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          this.tabs.forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          const target = tab.dataset.tab;
-          this.loginForm.style.display = target === 'login' ? 'block' : 'none';
-          this.registerForm.style.display = target === 'register' ? 'block' : 'none';
-        });
-      });
-    }
-  
-    setupModal() {
-      const modal = this.rulesModal;
-      const btn = document.getElementById('rules-link');
-      const close = modal.querySelector('.close');
-      btn.onclick = (e) => { e.preventDefault(); modal.style.display = 'block'; };
-      close.onclick = () => { modal.style.display = 'none'; };
-      window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
-    }
-  
-    setupPasswordStrength() {
-      const passwordInput = document.getElementById('password');
-      const strengthBar = document.querySelector('.strength-bar');
-      const strengthText = document.querySelector('.strength-text');
-      passwordInput.addEventListener('input', () => {
-        const strength = this.checkPasswordStrength(passwordInput.value);
-        strengthBar.style.width = strength.percentage + '%';
-        strengthBar.style.background = strength.color;
-        strengthText.textContent = strength.text;
-      });
-    }
-  
-    checkPasswordStrength(password) {
-      let strength = 0;
-      if (password.length >= 6) strength += 20;
-      if (password.length >= 8) strength += 20;
-      if (/[A-Z]/.test(password)) strength += 20;
-      if (/[0-9]/.test(password)) strength += 20;
-      if (/[^A-Za-z0-9]/.test(password)) strength += 20;
-      if (strength <= 20) return { percentage: 20, color: '#ff6b6b', text: 'Слабый' };
-      if (strength <= 40) return { percentage: 40, color: '#feca57', text: 'Средний' };
-      if (strength <= 60) return { percentage: 60, color: '#48dbfb', text: 'Хороший' };
-      if (strength <= 80) return { percentage: 80, color: '#1dd1a1', text: 'Сильный' };
-      return { percentage: 100, color: '#10ac84', text: 'Максимальный' };
-    }
-  
-    bindEvents() {
-      this.loginForm.addEventListener('submit', (e) => this.handleLogin(e));
-      this.registerForm.addEventListener('submit', (e) => this.handleRegister(e));
-      document.getElementById('guest-mode-btn').addEventListener('click', (e) => {
-        e.preventDefault();
-        this.enterGuestMode();
-      });
-    }
-  
-    async handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value.trim();
-      const password = document.getElementById('login-password').value;
-      const emailError = document.getElementById('login-email-error');
-      const passwordError = document.getElementById('login-password-error');
-      emailError.textContent = '';
-      passwordError.textContent = '';
-  
-      if (!firebaseService.isAvailable) {
-        this.showNotification('⚠️ Firebase не настроен. Используй гостевой режим.', 'error');
-        return;
-      }
-  
-      this.showLoading('Вход в облако...');
-      try {
-        await firebaseService.login(email, password);
-        this.showNotification('✅ Добро пожаловать!');
-      } catch (err) {
-        this.hideLoading();
-        const msg = this.translateFirebaseError(err.code);
-        if (err.code === 'auth/invalid-email' || err.code === 'auth/missing-email') {
-          emailError.textContent = msg;
-        } else {
-          passwordError.textContent = msg;
+
+  async replaceAnime(animeList) {
+    return this.saveAnime(animeList);
+  }
+}
+
+const firebaseService = new FirebaseService();
+
+// ============================================================
+// 🎙️ БАЗА ОЗВУЧЕК
+// ============================================================
+const VOICE_DATABASE = [
+  { id: 'anilibria', name: 'AniLibria', icon: '🟢', desc: 'Самая популярная' },
+  { id: 'anidub', name: 'AniDUB', icon: '🔵', desc: 'Классика' },
+  { id: 'jam', name: 'JAM Club', icon: '🟡', desc: 'Команда JAM' },
+  { id: 'sovetromantica', name: 'SovetRomantica', icon: '🔴', desc: 'Качественная озвучка' },
+  { id: 'animedia', name: 'Animedia', icon: '🟣', desc: 'Старая школа' },
+  { id: 'shiza', name: 'Shiza Project', icon: '🟠', desc: 'Shiza Project' },
+  { id: 'reanimedia', name: 'ReAnimedia', icon: '⚪', desc: 'ReAnimedia' },
+  { id: 'animegrot', name: 'AnimeGrot', icon: '🟤', desc: 'AnimeGrot' },
+  { id: 'darkholme', name: 'DarkHolme', icon: '⚫', desc: 'DarkHolme' },
+  { id: 'anivost', name: 'AniVost', icon: '🔷', desc: 'AniVost' },
+  { id: 'anistar', name: 'AniStar', icon: '⭐', desc: 'AniStar' },
+  { id: 'neon_studio', name: 'Neon Studio', icon: '💜', desc: 'Neon Studio' },
+  { id: 'high_quality', name: 'High Quality', icon: '💎', desc: 'HQ озвучка' },
+  { id: 'animevost_org', name: 'AnimeVost', icon: '🔶', desc: 'AnimeVost.org' },
+  { id: 'sovet_english', name: 'English Sub', icon: '🇬🇧', desc: 'Английские субтитры' },
+  { id: 'japanese_original', name: 'Оригинал (JP)', icon: '🇯🇵', desc: 'Японская дорожка' },
+  { id: 'russian_sub', name: 'Русские субтитры', icon: '📝', desc: 'Субтитры на русском' },
+  { id: 'malevoice', name: 'Мужская озвучка', icon: '🎤', desc: 'Мужской голос' },
+  { id: 'femalevoice', name: 'Женская озвучка', icon: '🎙️', desc: 'Женский голос' },
+  { id: 'other', name: 'Другая', icon: '🎵', desc: 'Неизвестная студия' }
+];
+
+// ============================================================
+// 🎌 АВТОРИЗАЦИЯ
+// ============================================================
+class AuthManager {
+  constructor() {
+    this.loginForm = document.getElementById('login-form');
+    this.registerForm = document.getElementById('registration-form');
+    this.tabs = document.querySelectorAll('.auth-tab');
+    this.rulesModal = document.getElementById('rules-modal');
+    this.isGuestMode = false;
+    this.init();
+  }
+
+  init() {
+    this.setupTabs();
+    this.setupModal();
+    this.setupPasswordStrength();
+    this.bindEvents();
+    this.updateCloudStatus();
+
+    if (firebaseService.isAvailable) {
+      firebaseService.onAuthStateChanged((user) => {
+        if (user) {
+          console.log('🔑 Авто-вход через Firebase:', user.email);
+          this.goToMain(user);
         }
-      }
+      });
+    } else {
+      document.getElementById('config-info').style.display = 'block';
+      document.getElementById('cloud-status-text').textContent = '⚠️ Firebase не настроен';
+      document.getElementById('cloud-dot').classList.add('error');
     }
-  
-    async handleRegister(e) {
+  }
+
+  updateCloudStatus() {
+    const statusText = document.getElementById('cloud-status-text');
+    const dot = document.getElementById('cloud-dot');
+    if (firebaseService.isAvailable) {
+      statusText.textContent = '✅ Облако подключено';
+      dot.classList.add('connected');
+    } else {
+      statusText.textContent = '⚠️ Только локальный режим';
+      dot.classList.add('error');
+    }
+  }
+
+  setupTabs() {
+    this.tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        this.tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        this.loginForm.style.display = target === 'login' ? 'block' : 'none';
+        this.registerForm.style.display = target === 'register' ? 'block' : 'none';
+      });
+    });
+  }
+
+  setupModal() {
+    const modal = this.rulesModal;
+    const btn = document.getElementById('rules-link');
+    const close = modal.querySelector('.close');
+    btn.onclick = (e) => { e.preventDefault(); modal.style.display = 'block'; };
+    close.onclick = () => { modal.style.display = 'none'; };
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+  }
+
+  setupPasswordStrength() {
+    const passwordInput = document.getElementById('password');
+    const strengthBar = document.querySelector('.strength-bar');
+    const strengthText = document.querySelector('.strength-text');
+    passwordInput.addEventListener('input', () => {
+      const strength = this.checkPasswordStrength(passwordInput.value);
+      strengthBar.style.width = strength.percentage + '%';
+      strengthBar.style.background = strength.color;
+      strengthText.textContent = strength.text;
+    });
+  }
+
+  checkPasswordStrength(password) {
+    let strength = 0;
+    if (password.length >= 6) strength += 20;
+    if (password.length >= 8) strength += 20;
+    if (/[A-Z]/.test(password)) strength += 20;
+    if (/[0-9]/.test(password)) strength += 20;
+    if (/[^A-Za-z0-9]/.test(password)) strength += 20;
+    if (strength <= 20) return { percentage: 20, color: '#ff6b6b', text: 'Слабый' };
+    if (strength <= 40) return { percentage: 40, color: '#feca57', text: 'Средний' };
+    if (strength <= 60) return { percentage: 60, color: '#48dbfb', text: 'Хороший' };
+    if (strength <= 80) return { percentage: 80, color: '#1dd1a1', text: 'Сильный' };
+    return { percentage: 100, color: '#10ac84', text: 'Максимальный' };
+  }
+
+  bindEvents() {
+    this.loginForm.addEventListener('submit', (e) => this.handleLogin(e));
+    this.registerForm.addEventListener('submit', (e) => this.handleRegister(e));
+    document.getElementById('guest-mode-btn').addEventListener('click', (e) => {
       e.preventDefault();
-      const username = document.getElementById('username').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      const rules = document.getElementById('rules').checked;
-  
-      const usernameError = document.getElementById('username-error');
-      const emailError = document.getElementById('email-error');
-      const passwordError = document.getElementById('password-error');
-      const rulesError = document.getElementById('rules-error');
-      
-      usernameError.textContent = '';
-      emailError.textContent = '';
-      passwordError.textContent = '';
-      rulesError.textContent = '';
-  
-      let hasError = false;
-      if (username.length < 3) { usernameError.textContent = 'Минимум 3 символа'; hasError = true; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailError.textContent = 'Некорректный email'; hasError = true; }
-      if (password.length < 6) { passwordError.textContent = 'Минимум 6 символов'; hasError = true; }
-      if (!rules) { rulesError.textContent = 'Примите правила'; hasError = true; }
-      if (hasError) return;
-  
-      if (!firebaseService.isAvailable) {
-        this.showNotification('⚠️ Firebase не настроен. Используй гостевой режим.', 'error');
-        return;
-      }
-  
-      this.showLoading('Создание аккаунта...');
-      try {
-        const favoriteGenre = document.querySelector('input[name="favorite-genre"]:checked')?.value || 'shonen';
-        await firebaseService.register(email, password, { username, favoriteGenre });
-        this.showNotification('🎉 Аккаунт создан!');
-      } catch (err) {
-        this.hideLoading();
-        const msg = this.translateFirebaseError(err.code);
-        emailError.textContent = msg;
-      }
+      this.enterGuestMode();
+    });
+  }
+
+  async handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    const emailError = document.getElementById('login-email-error');
+    const passwordError = document.getElementById('login-password-error');
+    emailError.textContent = '';
+    passwordError.textContent = '';
+
+    if (!firebaseService.isAvailable) {
+      this.showNotification('⚠️ Firebase не настроен. Используй гостевой режим.', 'error');
+      return;
     }
-  
-    translateFirebaseError(code) {
-      const errors = {
-        'auth/email-already-in-use': 'Этот email уже зарегистрирован',
-        'auth/invalid-email': 'Некорректный email',
-        'auth/weak-password': 'Слабый пароль (мин. 6 символов)',
-        'auth/user-not-found': 'Пользователь не найден',
-        'auth/wrong-password': 'Неверный пароль',
-        'auth/invalid-credential': 'Неверные данные для входа',
-        'auth/too-many-requests': 'Слишком много попыток. Попробуй позже',
-        'auth/network-request-failed': 'Ошибка сети'
-      };
-      return errors[code] || 'Ошибка: ' + code;
-    }
-  
-    enterGuestMode() {
-      this.isGuestMode = true;
-      const guestUser = {
-        uid: 'guest_' + Date.now(),
-        displayName: 'Гость',
-        email: 'guest@local',
-        isGuest: true
-      };
-      localStorage.setItem('guestUser', JSON.stringify(guestUser));
-      this.goToMain(guestUser);
-    }
-  
-    goToMain(user) {
+
+    this.showLoading('Вход в облако...');
+    try {
+      await firebaseService.login(email, password);
+      this.showNotification('✅ Добро пожаловать!');
+    } catch (err) {
       this.hideLoading();
-      document.getElementById('page-register').classList.remove('active');
-      document.getElementById('page-main').classList.add('active');
-      window.scrollTo(0, 0);
-      
-      if (!window.animeLibrary) {
-        window.animeLibrary = new UltimateAnimeLibrary(user);
+      const msg = this.translateFirebaseError(err.code);
+      if (err.code === 'auth/invalid-email' || err.code === 'auth/missing-email') {
+        emailError.textContent = msg;
       } else {
-        window.animeLibrary.switchUser(user);
+        passwordError.textContent = msg;
       }
-    }
-  
-    showNotification(msg, type = 'success') {
-      const colors = { success: '#4ecdc4', error: '#ff6b6b', info: '#54a0ff' };
-      const notif = document.createElement('div');
-      notif.className = 'custom-notification';
-      notif.textContent = msg;
-      notif.style.background = colors[type] || colors.success;
-      document.body.appendChild(notif);
-      setTimeout(() => {
-        notif.style.opacity = '0';
-        notif.style.transform = 'translateX(100px)';
-        notif.style.transition = 'all 0.3s';
-        setTimeout(() => notif.remove(), 300);
-      }, 2500);
-    }
-  
-    showLoading(text) {
-      document.getElementById('loading-text').textContent = text || 'Загрузка...';
-      document.getElementById('loading-overlay').classList.add('active');
-    }
-    hideLoading() {
-      document.getElementById('loading-overlay').classList.remove('active');
     }
   }
-  
-  // ============================================================
-  // 📚 БИБЛИОТЕКА АНИМЕ
-  // ============================================================
-  class UltimateAnimeLibrary {
-    constructor(user) {
-      this.user = user;
-      this.isGuest = user?.isGuest || false;
-      this.animeList = [];
-      this.currentEditId = null;
-      this.currentView = 'columns';
-      this.selectedRating = null;
-      this.selectedGenres = [];
-      this.selectedVoices = [];
-      this.filterStatus = 'all';
-      this.filterGenre = 'all';
-      this.filterVoice = 'all';
-      this.sortField = 'title';
-      this.sortAsc = true;
-      this.pageSize = 20;
-      this.pages = {};
-      this.isSyncing = false;
-      this.init();
+
+  async handleRegister(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const rules = document.getElementById('rules').checked;
+
+    const usernameError = document.getElementById('username-error');
+    const emailError = document.getElementById('email-error');
+    const passwordError = document.getElementById('password-error');
+    const rulesError = document.getElementById('rules-error');
+    
+    usernameError.textContent = '';
+    emailError.textContent = '';
+    passwordError.textContent = '';
+    rulesError.textContent = '';
+
+    let hasError = false;
+    if (username.length < 3) { usernameError.textContent = 'Минимум 3 символа'; hasError = true; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailError.textContent = 'Некорректный email'; hasError = true; }
+    if (password.length < 6) { passwordError.textContent = 'Минимум 6 символов'; hasError = true; }
+    if (!rules) { rulesError.textContent = 'Примите правила'; hasError = true; }
+    if (hasError) return;
+
+    if (!firebaseService.isAvailable) {
+      this.showNotification('⚠️ Firebase не настроен. Используй гостевой режим.', 'error');
+      return;
     }
-  
-    init() {
-      this.cacheDOM();
-      this.bindEvents();
-      this.setupRatingStars();
-      this.setupGenreTags();
-      this.setupVoiceSelector();
-      this.setupVoiceFilter();
-      this.displayUserInfo();
-      this.setupTodayDate();
-      
-      if (this.isGuest || !firebaseService.isAvailable) {
-        this.loadFromLocalStorage();
-        this.render();
-      } else {
-        this.showLoading('Загрузка из облака...');
-        firebaseService.subscribeToAnime((animeList) => {
-          this.animeList = animeList || [];
-          this.saveToLocal();
-          this.render();
-          this.hideLoading();
-          this.updateLastSync();
-        });
-      }
+
+    this.showLoading('Создание аккаунта...');
+    try {
+      const favoriteGenre = document.querySelector('input[name="favorite-genre"]:checked')?.value || 'shonen';
+      await firebaseService.register(email, password, { username, favoriteGenre });
+      this.showNotification('🎉 Аккаунт создан!');
+    } catch (err) {
+      this.hideLoading();
+      const msg = this.translateFirebaseError(err.code);
+      emailError.textContent = msg;
     }
-  
-    switchUser(user) {
-      this.user = user;
-      this.isGuest = user?.isGuest || false;
-      this.animeList = [];
-      this.displayUserInfo();
-      
-      if (this.isGuest || !firebaseService.isAvailable) {
-        this.loadFromLocalStorage();
-        this.render();
-      } else {
-        this.showLoading('Загрузка из облака...');
-        firebaseService.subscribeToAnime((animeList) => {
-          this.animeList = animeList || [];
-          this.saveToLocal();
-          this.render();
-          this.hideLoading();
-          this.updateLastSync();
-        });
-      }
+  }
+
+  translateFirebaseError(code) {
+    const errors = {
+      'auth/email-already-in-use': 'Этот email уже зарегистрирован',
+      'auth/invalid-email': 'Некорректный email',
+      'auth/weak-password': 'Слабый пароль (мин. 6 символов)',
+      'auth/user-not-found': 'Пользователь не найден',
+      'auth/wrong-password': 'Неверный пароль',
+      'auth/invalid-credential': 'Неверные данные для входа',
+      'auth/too-many-requests': 'Слишком много попыток. Попробуй позже',
+      'auth/network-request-failed': 'Ошибка сети'
+    };
+    return errors[code] || 'Ошибка: ' + code;
+  }
+
+  enterGuestMode() {
+    this.isGuestMode = true;
+    const guestUser = {
+      uid: 'guest_' + Date.now(),
+      displayName: 'Гость',
+      email: 'guest@local',
+      isGuest: true
+    };
+    localStorage.setItem('guestUser', JSON.stringify(guestUser));
+    this.goToMain(guestUser);
+  }
+
+  goToMain(user) {
+    this.hideLoading();
+    document.getElementById('page-register').classList.remove('active');
+    document.getElementById('page-main').classList.add('active');
+    window.scrollTo(0, 0);
+    
+    if (!window.animeLibrary) {
+      window.animeLibrary = new UltimateAnimeLibrary(user);
+    } else {
+      window.animeLibrary.switchUser(user);
     }
-  
-    cacheDOM() {
-      this.animeForm = document.getElementById('anime-form');
-      this.searchInput = document.getElementById('search-anime');
-      this.cancelEditBtn = document.getElementById('cancel-edit');
-      this.titleRuInput = document.getElementById('anime-title-ru');
-      this.titleEnInput = document.getElementById('anime-title-en');
-      this.urlInput = document.getElementById('anime-url');
-      this.studioInput = document.getElementById('anime-studio');
-      this.yearInput = document.getElementById('anime-year');
-      this.episodesInput = document.getElementById('anime-episodes');
-      this.statusSelect = document.getElementById('anime-status');
-      this.personalNotesInput = document.getElementById('anime-personal-notes');
-      this.watchingList = document.getElementById('watching-list');
-      this.wantList = document.getElementById('want-list');
-      this.watchedList = document.getElementById('watched-list');
-      this.otherList = document.getElementById('other-list');
-      this.emptyState = document.getElementById('empty-state');
-      this.totalAnimeSpan = document.getElementById('total-anime');
-      this.totalAnimeHeader = document.getElementById('total-anime-header');
-      this.watchingCountSpan = document.getElementById('watching-count');
-      this.wantCountSpan = document.getElementById('want-count');
-      this.watchedCountSpan = document.getElementById('watched-count');
-      this.otherCountSpan = document.getElementById('other-count');
-      this.wantCountHeader = document.getElementById('want-count-header');
-      this.avgRatingSpan = document.getElementById('avg-rating');
-      this.uniqueStudiosSpan = document.getElementById('unique-studios');
-      this.totalHoursSpan = document.getElementById('total-hours');
-      this.totalEpisodesSpan = document.getElementById('total-episodes');
-      this.watchedPercent = document.getElementById('watched-percent');
-      this.watchedBar = document.getElementById('watched-bar');
-      this.wantBar = document.getElementById('want-bar');
-      this.heroGreeting = document.getElementById('hero-greeting');
-      this.columnsView = document.getElementById('columns-view');
-      this.gridView = document.getElementById('grid-view');
-      this.listView = document.getElementById('list-view');
-      this.achievementsList = document.getElementById('achievements-list');
-      this.detailModal = document.getElementById('anime-detail-modal');
-      this.detailContainer = document.querySelector('.anime-detail-container');
-      this.randomResult = document.getElementById('random-result');
-      this.filterStatusEl = document.getElementById('filter-status');
-      this.filterGenreEl = document.getElementById('filter-genre');
-      this.filterVoiceEl = document.getElementById('filter-voice');
-      this.sortSelect = document.getElementById('sort-select');
-      this.sortOrderBtn = document.getElementById('sort-order-btn');
-      this.exportBtn = document.getElementById('export-btn');
-      this.importBtn = document.getElementById('import-btn');
-      this.importFile = document.getElementById('import-file');
-    }
-  
-    bindEvents() {
-      this.animeForm.addEventListener('submit', (e) => this.handleSubmit(e));
-      this.searchInput.addEventListener('input', () => { this.pages = {}; this.render(); });
-      this.cancelEditBtn.addEventListener('click', () => this.cancelEdit());
-      document.querySelectorAll('.view-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => this.switchView(e));
-      });
-      document.getElementById('random-anime-btn').addEventListener('click', () => this.showRandomAnime());
-      this.detailModal.querySelectorAll('.close').forEach(btn => {
-        btn.addEventListener('click', () => { this.detailModal.style.display = 'none'; });
-      });
-      window.addEventListener('click', (e) => {
-        if (e.target === this.detailModal) this.detailModal.style.display = 'none';
-      });
-      this.filterStatusEl.addEventListener('change', () => {
-        this.filterStatus = this.filterStatusEl.value;
-        this.pages = {};
-        this.render();
-      });
-      this.filterGenreEl.addEventListener('change', () => {
-        this.filterGenre = this.filterGenreEl.value;
-        this.pages = {};
-        this.render();
-      });
-      this.filterVoiceEl.addEventListener('change', () => {
-        this.filterVoice = this.filterVoiceEl.value;
-        this.pages = {};
-        this.render();
-      });
-      this.sortSelect.addEventListener('change', () => {
-        this.sortField = this.sortSelect.value;
-        this.pages = {};
-        this.render();
-      });
-      this.sortOrderBtn.addEventListener('click', () => {
-        this.sortAsc = !this.sortAsc;
-        this.sortOrderBtn.textContent = this.sortAsc ? '️ Возр.' : '⬇️ Убыв.';
-        this.pages = {};
-        this.render();
-      });
-      this.exportBtn.addEventListener('click', () => this.exportData());
-      this.importBtn.addEventListener('click', () => this.importFile.click());
-      this.importFile.addEventListener('change', (e) => this.importData(e));
-      document.addEventListener('click', (e) => {
-        if (e.target.classList.contains('load-more-btn')) {
-          const status = e.target.dataset.status;
-          if (!this.pages[status]) this.pages[status] = 1;
-          this.pages[status]++;
-          this.renderColumn(status);
-        }
-      });
-      document.getElementById('logout-btn').addEventListener('click', () => this.logout());
-    }
-  
-    async logout() {
-      if (!confirm('Выйти из аккаунта?')) return;
-      if (firebaseService.isAvailable && !this.isGuest) {
-        await firebaseService.logout();
-      }
-      localStorage.removeItem('guestUser');
-      document.getElementById('page-main').classList.remove('active');
-      document.getElementById('page-register').classList.add('active');
-      window.scrollTo(0, 0);
-    }
-  
-    setupTodayDate() {
-      const today = new Date();
-      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      const el = document.getElementById('today-date');
-      if (el) el.textContent = today.toLocaleDateString('ru-RU', options);
-    }
-  
-    setupRatingStars() {
-      const starsContainer = document.getElementById('rating-stars');
-      if (!starsContainer) return;
-      starsContainer.innerHTML = '';
-      for (let i = 1; i <= 10; i++) {
-        const star = document.createElement('span');
-        star.innerHTML = '☆';
-        star.dataset.rating = i;
-        star.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const rating = parseInt(e.target.dataset.rating);
-          document.querySelectorAll('#rating-stars span').forEach((s, index) => {
-            s.innerHTML = index < rating ? '★' : '☆';
-          });
-          this.selectedRating = rating;
-        });
-        starsContainer.appendChild(star);
-      }
-    }
-  
-    setupGenreTags() {
-      const genreTags = document.getElementById('genre-tags');
-      if (!genreTags) return;
-      const genres = ['shonen', 'shojo', 'seinen', 'slice-of-life', 'fantasy', 'scifi', 'romance', 'comedy', 'drama', 'horror'];
-      const genreNames = {
-        'shonen': '🔥 Сёнэн', 'shojo': '💖 Сёдзё', 'seinen': '🥋 Сэйнэн',
-        'slice-of-life': '☕ Повседневность', 'fantasy': '⚔️ Фэнтези',
-        'scifi': ' Sci-Fi', 'romance': '💕 Романтика', 'comedy': '😄 Комедия',
-        'drama': '🎭 Драма', 'horror': '👻 Хоррор'
-      };
-      genreTags.innerHTML = '';
-      this.selectedGenres = [];
-      genres.forEach(genre => {
-        const tag = document.createElement('span');
-        tag.className = 'genre-tag';
-        tag.textContent = genreNames[genre];
-        tag.dataset.genre = genre;
-        tag.addEventListener('click', () => {
-          tag.classList.toggle('selected');
-          if (tag.classList.contains('selected')) {
-            this.selectedGenres.push(genre);
-          } else {
-            this.selectedGenres = this.selectedGenres.filter(g => g !== genre);
-          }
-        });
-        genreTags.appendChild(tag);
-      });
-    }
-  
-    setupVoiceSelector() {
-      this.voiceToggle = document.getElementById('voice-toggle');
-      this.voiceDropdown = document.getElementById('voice-dropdown');
-      this.voiceList = document.getElementById('voice-list');
-      this.voiceSearch = document.getElementById('voice-search');
-      this.voiceToggleText = document.getElementById('voice-toggle-text');
-      this.selectedVoicesDisplay = document.getElementById('selected-voices-display');
-      
-      this.renderVoiceList();
-      
-      this.voiceToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.voiceDropdown.classList.toggle('open');
-        this.voiceToggle.classList.toggle('open');
-        if (this.voiceDropdown.classList.contains('open')) {
-          this.voiceSearch.focus();
-        }
-      });
-      
-      this.voiceSearch.addEventListener('input', () => {
-        this.renderVoiceList(this.voiceSearch.value.toLowerCase());
-      });
-      
-      this.voiceSearch.addEventListener('click', (e) => e.stopPropagation());
-      this.voiceDropdown.addEventListener('click', (e) => e.stopPropagation());
-      
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.voice-selector-wrapper')) {
-          this.voiceDropdown.classList.remove('open');
-          this.voiceToggle.classList.remove('open');
-        }
-      });
-    }
-  
-    renderVoiceList(filter = '') {
-      const filtered = VOICE_DATABASE.filter(v => 
-        v.name.toLowerCase().includes(filter) || 
-        v.desc.toLowerCase().includes(filter)
-      );
-      
-      this.voiceList.innerHTML = filtered.map(voice => `
-        <div class="voice-option ${this.selectedVoices.includes(voice.id) ? 'selected' : ''}" data-voice-id="${voice.id}">
-          <span class="voice-option-icon">${voice.icon}</span>
-          <div class="voice-option-info">
-            <span class="voice-option-name">${voice.name}</span>
-            <span class="voice-option-desc">${voice.desc}</span>
-          </div>
-          <span class="voice-option-check">✓</span>
-        </div>
-      `).join('');
-      
-      this.voiceList.querySelectorAll('.voice-option').forEach(option => {
-        option.addEventListener('click', () => {
-          const voiceId = option.dataset.voiceId;
-          this.toggleVoice(voiceId);
-        });
-      });
-    }
-  
-    toggleVoice(voiceId) {
-      if (this.selectedVoices.includes(voiceId)) {
-        this.selectedVoices = this.selectedVoices.filter(v => v !== voiceId);
-      } else {
-        this.selectedVoices.push(voiceId);
-      }
-      this.renderVoiceList(this.voiceSearch.value.toLowerCase());
-      this.renderSelectedVoices();
-      this.updateVoiceToggleText();
-    }
-  
-    removeVoice(voiceId) {
-      this.selectedVoices = this.selectedVoices.filter(v => v !== voiceId);
-      this.renderVoiceList(this.voiceSearch.value.toLowerCase());
-      this.renderSelectedVoices();
-      this.updateVoiceToggleText();
-    }
-  
-    renderSelectedVoices() {
-      this.selectedVoicesDisplay.innerHTML = this.selectedVoices.map(voiceId => {
-        const voice = VOICE_DATABASE.find(v => v.id === voiceId);
-        if (!voice) return '';
-        return `
-          <span class="selected-voice-tag">
-            ${voice.icon} ${voice.name}
-            <span class="remove-voice" data-voice-id="${voice.id}">×</span>
-          </span>
-        `;
-      }).join('');
-      
-      this.selectedVoicesDisplay.querySelectorAll('.remove-voice').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          this.removeVoice(btn.dataset.voiceId);
-        });
-      });
-    }
-  
-    updateVoiceToggleText() {
-      if (this.selectedVoices.length === 0) {
-        this.voiceToggleText.textContent = '🎙️ Выбери озвучку...';
-      } else if (this.selectedVoices.length === 1) {
-        const voice = VOICE_DATABASE.find(v => v.id === this.selectedVoices[0]);
-        this.voiceToggleText.textContent = `${voice.icon} ${voice.name}`;
-      } else {
-        this.voiceToggleText.textContent = `🎙️ Выбрано: ${this.selectedVoices.length}`;
-      }
-    }
-  
-    setupVoiceFilter() {
-      this.filterVoiceEl.innerHTML = '<option value="all">Все озвучки</option>' +
-        VOICE_DATABASE.map(v => `<option value="${v.id}">${v.icon} ${v.name}</option>`).join('');
-    }
-  
-    getVoiceName(voiceId) {
-      const voice = VOICE_DATABASE.find(v => v.id === voiceId);
-      return voice ? `${voice.icon} ${voice.name}` : voiceId;
-    }
-  
-    getStorageKey() {
-      return this.isGuest ? 'animeList_guest' : `animeList_${this.user.uid}`;
-    }
-  
-    loadFromLocalStorage() {
-      const key = this.getStorageKey();
-      const saved = localStorage.getItem(key);
-      if (saved) {
-        try {
-          this.animeList = JSON.parse(saved);
-          console.log('📂 Загружено из localStorage:', this.animeList.length, 'тайтлов');
-        } catch (e) {
-          this.animeList = [];
-        }
-      } else if (this.animeList.length === 0) {
-        this.animeList = [
-          { id: 1, title: 'Атака титанов', titleEn: 'Shingeki no Kyojin', episodes: '87', status: 'watched', genre: 'shonen, drama', rating: 10, studio: 'MAPPA', year: '2023', voices: ['anilibria', 'jam'], dateAdded: '10.02.2024' },
-          { id: 2, title: 'Магическая битва', titleEn: 'Jujutsu Kaisen', episodes: '47', status: 'watching', genre: 'shonen, fantasy', rating: 9, studio: 'MAPPA', year: '2023', voices: ['anilibria'], dateAdded: '01.03.2024' },
-          { id: 3, title: 'Фрирен', titleEn: 'Sousou no Frieren', episodes: '28', status: 'watched', genre: 'fantasy, drama', rating: 10, studio: 'Madhouse', year: '2024', voices: ['sovetromantica', 'anidub'], dateAdded: '01.04.2024' },
-          { id: 4, title: 'Человек-бензопила', titleEn: 'Chainsaw Man', episodes: '12', status: 'want', genre: 'shonen, horror', rating: 8, studio: 'MAPPA', year: '2022', voices: ['anilibria'], dateAdded: '15.03.2024' }
-        ];
-        this.saveToLocal();
-      }
-    }
-  
-    saveToLocal() {
-      const key = this.getStorageKey();
-      localStorage.setItem(key, JSON.stringify(this.animeList));
-    }
-  
-    async saveAnime() {
-      this.saveToLocal();
-      this.updateStats();
-      this.updateAchievements();
-      
-      if (!this.isGuest && firebaseService.isAvailable && !this.isSyncing) {
-        this.isSyncing = true;
-        const success = await firebaseService.saveAnime(this.animeList);
-        this.isSyncing = false;
-        if (success) {
-          this.updateLastSync();
-          console.log('✅ Синхронизация с облаком успешна');
-        } else {
-          console.warn('⚠️ Не удалось синхронизировать с облаком, данные сохранены локально');
-        }
-      }
-    }
-  
-    updateLastSync() {
-      const el = document.getElementById('last-sync');
-      if (el) {
-        const now = new Date();
-        el.textContent = 'Последняя: ' + now.toLocaleTimeString('ru-RU');
-      }
-    }
-  
-    displayUserInfo() {
-      const username = this.user?.displayName || this.user?.username || 'Гость';
-      if (this.heroGreeting) this.heroGreeting.textContent = `С возвращением, ${username}!`;
-      
-      const badge = document.getElementById('nav-cloud-badge');
-      if (badge) {
-        if (this.isGuest || !firebaseService.isAvailable) {
-          badge.innerHTML = '<span class="cloud-dot" style="background:#feca57"></span><span>💾 Локально</span>';
-          document.getElementById('cloud-info').textContent = 'Локальное хранение';
-        } else {
-          badge.innerHTML = '<span class="cloud-dot connected"></span><span>☁️ Cloud</span>';
-          document.getElementById('cloud-info').textContent = 'Синхронизация активна';
-        }
-      }
-      
-      const level = this.calculateLevel();
-      const levelBadge = document.querySelector('.level-badge');
-      if (levelBadge) levelBadge.textContent = `LVL ${level.level}`;
-      const expFill = document.querySelector('.exp-fill');
-      if (expFill) expFill.style.width = `${level.progress}%`;
-    }
-  
-    parseEpisodes(episodesStr) {
-      if (!episodesStr) return 0;
-      let eps = 0;
-      if (episodesStr.includes('+')) eps = parseInt(episodesStr) || 0;
-      else if (episodesStr.includes('-')) eps = parseInt(episodesStr.split('-')[1]) || 0;
-      else eps = parseInt(episodesStr) || 0;
-      return eps;
-    }
-  
-    calculateStats() {
-      const stats = { totalAnime: this.animeList.length, totalEpisodes: 0, totalHours: 0, avgRating: 0, studios: new Set() };
-      let ratingSum = 0, ratingCount = 0;
-      this.animeList.forEach(anime => {
-        const eps = this.parseEpisodes(anime.episodes);
-        stats.totalEpisodes += eps;
-        stats.totalHours += eps * 24 / 60;
-        if (anime.rating) { ratingSum += parseInt(anime.rating); ratingCount++; }
-        if (anime.studio && anime.studio !== 'Не указана') stats.studios.add(anime.studio);
-      });
-      stats.avgRating = ratingCount ? (ratingSum / ratingCount).toFixed(1) : '0.0';
-      stats.uniqueStudios = stats.studios.size;
-      if (this.totalHoursSpan) this.totalHoursSpan.textContent = Math.round(stats.totalHours);
-      if (this.totalEpisodesSpan) this.totalEpisodesSpan.textContent = stats.totalEpisodes;
-      if (this.avgRatingSpan) this.avgRatingSpan.textContent = stats.avgRating;
-      if (this.uniqueStudiosSpan) this.uniqueStudiosSpan.textContent = stats.uniqueStudios;
-      if (this.totalAnimeHeader) this.totalAnimeHeader.textContent = stats.totalAnime;
-      return stats;
-    }
-  
-    updateStats() {
-      const watching = this.animeList.filter(a => a.status === 'watching').length;
-      const want = this.animeList.filter(a => a.status === 'want').length;
-      const watched = this.animeList.filter(a => a.status === 'watched').length;
-      const other = this.animeList.filter(a => ['dropped', 'onhold', 'rewatching'].includes(a.status)).length;
-      const total = this.animeList.length;
-      if (this.totalAnimeSpan) this.totalAnimeSpan.textContent = total;
-      if (this.watchingCountSpan) this.watchingCountSpan.textContent = watching;
-      if (this.wantCountSpan) this.wantCountSpan.textContent = want;
-      if (this.watchedCountSpan) this.watchedCountSpan.textContent = watched;
-      if (this.otherCountSpan) this.otherCountSpan.textContent = other;
-      if (this.wantCountHeader) this.wantCountHeader.textContent = want;
-      if (this.watchedPercent) {
-        const percent = total ? Math.round((watched / total) * 100) : 0;
-        this.watchedPercent.textContent = percent + '%';
-        if (this.watchedBar) this.watchedBar.style.width = percent + '%';
-      }
-      if (this.wantBar) {
-        const wantPercent = total ? Math.round((want / total) * 100) : 0;
-        this.wantBar.style.width = wantPercent + '%';
-      }
-      this.calculateStats();
-    }
-  
-    getFilteredAndSorted() {
-      let list = [...this.animeList];
-      const term = this.searchInput.value.toLowerCase().trim();
-      if (term) {
-        list = list.filter(a =>
-          a.title.toLowerCase().includes(term) ||
-          (a.titleEn && a.titleEn.toLowerCase().includes(term)) ||
-          (a.notes && a.notes.toLowerCase().includes(term))
-        );
-      }
-      if (this.filterStatus !== 'all') list = list.filter(a => a.status === this.filterStatus);
-      if (this.filterGenre !== 'all') {
-        list = list.filter(a => {
-          if (!a.genre) return false;
-          return a.genre.split(',').map(g => g.trim()).includes(this.filterGenre);
-        });
-      }
-      if (this.filterVoice !== 'all') {
-        list = list.filter(a => {
-          if (!a.voices || !Array.isArray(a.voices)) return false;
-          return a.voices.includes(this.filterVoice);
-        });
-      }
-      const field = this.sortField;
-      const asc = this.sortAsc;
-      list.sort((a, b) => {
-        let valA = a[field] || '';
-        let valB = b[field] || '';
-        if (field === 'rating' || field === 'year') {
-          valA = parseInt(valA) || 0;
-          valB = parseInt(valB) || 0;
-        } else {
-          valA = valA.toString().toLowerCase();
-          valB = valB.toString().toLowerCase();
-        }
-        if (valA < valB) return asc ? -1 : 1;
-        if (valA > valB) return asc ? 1 : -1;
-        return 0;
-      });
-      return list;
-    }
-  
-    getPaginated(list, status, page) {
-      const start = (page - 1) * this.pageSize;
-      return list.slice(start, start + this.pageSize);
-    }
-  
-    renderVoiceTags(anime) {
-      if (!anime.voices || !Array.isArray(anime.voices) || anime.voices.length === 0) return '';
-      return anime.voices.map(vId => {
-        const voice = VOICE_DATABASE.find(v => v.id === vId);
-        if (!voice) return '';
-        return `<span class="voice-tag-small">${voice.icon} ${voice.name}</span>`;
-      }).join('');
-    }
-  
-    renderColumn(status) {
-      const containerMap = { 'watching': 'watching-list', 'want': 'want-list', 'watched': 'watched-list', 'other': 'other-list' };
-      const container = document.getElementById(containerMap[status]);
-      if (!container) return;
-      let filtered = this.getFilteredAndSorted();
-      if (status === 'other') filtered = filtered.filter(a => ['dropped', 'onhold', 'rewatching'].includes(a.status));
-      else filtered = filtered.filter(a => a.status === status);
-      const totalItems = filtered.length;
-      const currentPage = this.pages[status] || 1;
-      const paginated = this.getPaginated(filtered, status, currentPage);
-      const hasMore = currentPage * this.pageSize < totalItems;
-      if (paginated.length === 0 && currentPage === 1) {
-        container.innerHTML = '<div class="empty-column">✨ Пока ничего нет</div>';
-        return;
-      }
-      container.innerHTML = paginated.map(anime => `
-        <div class="anime-card" data-id="${anime.id}">
-          <div class="anime-card-header" onclick="animeLibrary.viewAnimeDetails(${anime.id})">
-            <h3>${this.escapeHtml(anime.title)}</h3>
-            <span class="anime-status-badge">
-              ${anime.status === 'watching' ? '📺' : anime.status === 'want' ? '⏳' : anime.status === 'watched' ? '✅' : '🔄'}
-            </span>
-          </div>
-          <div class="anime-card-info" onclick="animeLibrary.viewAnimeDetails(${anime.id})">
-            <p><span class="info-label"> Серий:</span> ${this.escapeHtml(anime.episodes)}</p>
-            ${anime.genre ? `<p><span class="info-label">🎭 Жанры:</span> ${anime.genre.split(',').map(g => `<span class="genre-tag-small">${this.escapeHtml(g.trim())}</span>`).join('')}</p>` : ''}
-            ${anime.voices && anime.voices.length ? `<p><span class="info-label">🎙️ Озвучка:</span> ${this.renderVoiceTags(anime)}</p>` : ''}
-            ${anime.rating ? `<p><span class="info-label">⭐ Оценка:</span> <span class="rating-stars-small">${'★'.repeat(anime.rating)}${'☆'.repeat(10-anime.rating)}</span></p>` : ''}
-            ${anime.studio && anime.studio !== 'Не указана' ? `<p><span class="info-label">🎬 Студия:</span> ${this.escapeHtml(anime.studio)}</p>` : ''}
-            ${anime.url ? `<div style="margin:8px 0"><a href="${this.escapeHtml(anime.url)}" target="_blank" class="anime-link" onclick="event.stopPropagation()">🔗 Смотреть</a></div>` : ''}
-            ${anime.notes ? `<p class="anime-comment">💬 ${this.escapeHtml(anime.notes)}</p>` : ''}
-          </div>
-          <div class="anime-actions" onclick="event.stopPropagation()">
-            <button class="edit-btn" onclick="animeLibrary.editAnime(${anime.id})">✏️ Править</button>
-            <button class="delete-btn" onclick="animeLibrary.deleteAnime(${anime.id})">🗑️</button>
-          </div>
-        </div>
-      `).join('') + (hasMore ? `<button class="load-more-btn" data-status="${status}">Загрузить ещё (${totalItems - currentPage * this.pageSize} осталось)</button>` : '');
-    }
-  
-    render() {
-      ['watching', 'want', 'watched', 'other'].forEach(s => { if (!this.pages[s]) this.pages[s] = 1; });
-      this.renderColumn('watching');
-      this.renderColumn('want');
-      this.renderColumn('watched');
-      this.renderColumn('other');
-      const total = this.getFilteredAndSorted().length;
-      if (this.emptyState) this.emptyState.style.display = total === 0 ? 'block' : 'none';
-      this.updateStats();
-      if (this.currentView === 'grid') this.renderGridView();
-      if (this.currentView === 'list') this.renderListView();
-    }
-  
-    renderGridView() {
-      if (!this.gridView) return;
-      const list = this.getFilteredAndSorted();
-      if (list.length === 0) {
-        this.gridView.innerHTML = '<div class="empty-state"><p>📭 Ничего не найдено</p></div>';
-        return;
-      }
-      this.gridView.innerHTML = list.map(anime => `
-        <div class="grid-item" onclick="animeLibrary.viewAnimeDetails(${anime.id})">
-          <h3>${this.escapeHtml(anime.title)}</h3>
-          <p>${this.escapeHtml(anime.episodes)} сер.</p>
-          ${anime.rating ? `<span class="rating">${'★'.repeat(anime.rating)}</span>` : ''}
-        </div>
-      `).join('');
-    }
-  
-    renderListView() {
-      if (!this.listView) return;
-      const list = this.getFilteredAndSorted();
-      if (list.length === 0) {
-        this.listView.innerHTML = '<div class="empty-state"><p>📭 Ничего не найдено</p></div>';
-        return;
-      }
-      const statusLabels = { watching: '📺 Смотрю', want: ' Хочу', watched: '✅ Просмотрено', rewatching: '🔄 Пересматриваю', dropped: '⛔ Брошено', onhold: '⏸️ На паузе' };
-      this.listView.innerHTML = `
-        <table class="anime-table">
-          <thead><tr><th>Название</th><th>Статус</th><th>Серии</th><th>Озвучка</th><th>Оценка</th><th>Ссылка</th><th></th></tr></thead>
-          <tbody>
-            ${list.map(anime => `
-              <tr>
-                <td>${this.escapeHtml(anime.title)}</td>
-                <td><span class="status-badge ${anime.status}">${statusLabels[anime.status] || anime.status}</span></td>
-                <td>${this.escapeHtml(anime.episodes)}</td>
-                <td>${anime.voices && anime.voices.length ? anime.voices.map(v => this.getVoiceName(v)).join(', ') : '-'}</td>
-                <td>${anime.rating ? '★'.repeat(anime.rating) : '-'}</td>
-                <td>${anime.url ? `<a href="${this.escapeHtml(anime.url)}" target="_blank">🔗</a>` : '-'}</td>
-                <td>
-                  <button class="edit-btn" onclick="animeLibrary.editAnime(${anime.id})">✏️</button>
-                  <button class="delete-btn" onclick="animeLibrary.deleteAnime(${anime.id})">🗑️</button>
-                </td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      `;
-    }
-  
-    showNotification(msg, type = 'success') {
-      const colors = { success: '#4ecdc4', error: '#ff6b6b', info: '#54a0ff' };
-      const notif = document.createElement('div');
-      notif.className = 'custom-notification';
-      notif.textContent = msg;
-      notif.style.background = colors[type] || colors.success;
-      document.body.appendChild(notif);
-      setTimeout(() => {
-        notif.style.opacity = '0';
-        notif.style.transform = 'translateX(100px)';
-        notif.style.transition = 'all 0.3s';
-        setTimeout(() => notif.remove(), 300);
-      }, 2500);
-    }
-  
-    showLoading(text) {
-      document.getElementById('loading-text').textContent = text || 'Загрузка...';
-      document.getElementById('loading-overlay').classList.add('active');
-    }
-    hideLoading() {
-      document.getElementById('loading-overlay').classList.remove('active');
-    }
-  
-    exportData() {
-      const data = {
-        version: '2.0',
-        exportDate: new Date().toISOString(),
-        user: { username: this.user?.displayName || this.user?.username || 'Guest' },
-        anime: this.animeList
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `animeverse_backup_${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      this.showNotification(`📤 Экспортировано ${this.animeList.length} тайтлов!`);
-    }
-  
-    importData(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        try {
-          const data = JSON.parse(ev.target.result);
-          let importedList = [];
-          if (Array.isArray(data)) importedList = data;
-          else if (data.anime && Array.isArray(data.anime)) importedList = data.anime;
-          else throw new Error('Неверный формат');
-          
-          const mode = confirm(`Найдено ${importedList.length} тайтлов.\n\nOK = Заменить коллекцию\nОтмена = Добавить к существующей`);
-          if (mode) {
-            this.animeList = importedList;
-          } else {
-            const existingIds = new Set(this.animeList.map(a => a.id));
-            importedList.forEach(a => {
-              if (!existingIds.has(a.id)) this.animeList.push(a);
-              else {
-                a.id = Date.now() + Math.random();
-                this.animeList.push(a);
-              }
-            });
-          }
-          await this.saveAnime();
-          this.render();
-          this.showNotification(`📥 Импортировано ${importedList.length} тайтлов!`);
-        } catch (err) {
-          this.showNotification('❌ Ошибка: ' + err.message, 'error');
-        }
-      };
-      reader.readAsText(file);
-      this.importFile.value = '';
-    }
-  
-    async handleSubmit(e) {
-      e.preventDefault();
-      const title = this.titleRuInput.value.trim();
-      if (!title) { this.showNotification('⚠️ Введите название!', 'error'); return; }
-      let url = this.urlInput ? this.urlInput.value.trim() : '';
-      if (url && !this.isValidUrl(url)) { this.showNotification('⚠️ Некорректная ссылка', 'error'); return; }
-      
-      const animeData = {
-        id: this.currentEditId || Date.now(),
-        title: title,
-        titleEn: this.titleEnInput ? this.titleEnInput.value.trim() : '',
-        url: url || null,
-        studio: this.studioInput ? this.studioInput.value.trim() || 'Не указана' : 'Не указана',
-        year: this.yearInput ? this.yearInput.value.trim() || 'Не указан' : 'Не указан',
-        episodes: this.episodesInput ? this.episodesInput.value.trim() || '?' : '?',
-        status: this.statusSelect ? this.statusSelect.value : 'want',
-        genre: this.selectedGenres.length ? this.selectedGenres.join(', ') : 'Не указан',
-        voices: [...this.selectedVoices],
-        rating: this.selectedRating || null,
-        notes: this.personalNotesInput ? this.personalNotesInput.value.trim() : '',
-        dateAdded: this.currentEditId ? (this.animeList.find(a => a.id === this.currentEditId)?.dateAdded || new Date().toLocaleDateString()) : new Date().toLocaleDateString(),
-        lastUpdated: new Date().toLocaleDateString()
-      };
-      
-      if (this.currentEditId) {
-        const index = this.animeList.findIndex(a => a.id === this.currentEditId);
-        if (index !== -1) {
-          this.animeList[index] = animeData;
-          this.showNotification('✅ Аниме обновлено!');
-        }
-        this.cancelEdit();
-      } else {
-        this.animeList.push(animeData);
-        this.showNotification('✨ Аниме добавлено!');
-      }
-      await this.saveAnime();
+  }
+
+  showNotification(msg, type = 'success') {
+    const colors = { success: '#4ecdc4', error: '#ff6b6b', info: '#54a0ff' };
+    const notif = document.createElement('div');
+    notif.className = 'custom-notification';
+    notif.textContent = msg;
+    notif.style.background = colors[type] || colors.success;
+    document.body.appendChild(notif);
+    setTimeout(() => {
+      notif.style.opacity = '0';
+      notif.style.transform = 'translateX(100px)';
+      notif.style.transition = 'all 0.3s';
+      setTimeout(() => notif.remove(), 300);
+    }, 2500);
+  }
+
+  showLoading(text) {
+    document.getElementById('loading-text').textContent = text || 'Загрузка...';
+    document.getElementById('loading-overlay').classList.add('active');
+  }
+  hideLoading() {
+    document.getElementById('loading-overlay').classList.remove('active');
+  }
+}
+
+// ============================================================
+// 📚 БИБЛИОТЕКА АНИМЕ
+// ============================================================
+class UltimateAnimeLibrary {
+  constructor(user) {
+    this.user = user;
+    this.isGuest = user?.isGuest || false;
+    this.animeList = [];
+    this.currentEditId = null;
+    this.currentView = 'columns';
+    this.selectedRating = null;
+    this.selectedGenres = [];
+    this.selectedVoices = [];
+    this.filterStatus = 'all';
+    this.filterGenre = 'all';
+    this.filterVoice = 'all';
+    this.sortField = 'title';
+    this.sortAsc = true;
+    this.pageSize = 20;
+    this.pages = {};
+    this.isSyncing = false;
+    this.init();
+  }
+
+  init() {
+    this.cacheDOM();
+    this.bindEvents();
+    this.setupRatingStars();
+    this.setupGenreTags();
+    this.setupVoiceSelector();
+    this.setupVoiceFilter();
+    this.displayUserInfo();
+    
+    if (this.isGuest || !firebaseService.isAvailable) {
+      this.loadFromLocalStorage();
       this.render();
-      this.resetForm();
+    } else {
+      this.showLoading('Загрузка из облака...');
+      firebaseService.subscribeToAnime((animeList) => {
+        this.animeList = animeList || [];
+        this.saveToLocal();
+        this.render();
+        this.hideLoading();
+        this.updateLastSync();
+      });
     }
-  
-    resetForm() {
-      this.animeForm.reset();
-      this.selectedRating = null;
-      this.selectedGenres = [];
-      this.selectedVoices = [];
-      this.currentEditId = null;
-      this.cancelEditBtn.style.display = 'none';
-      document.querySelectorAll('#rating-stars span').forEach(star => { star.innerHTML = '☆'; });
-      document.querySelectorAll('.genre-tag').forEach(tag => { tag.classList.remove('selected'); });
-      this.renderSelectedVoices();
-      this.updateVoiceToggleText();
-      this.renderVoiceList();
+  }
+
+  switchUser(user) {
+    this.user = user;
+    this.isGuest = user?.isGuest || false;
+    this.animeList = [];
+    this.displayUserInfo();
+    
+    if (this.isGuest || !firebaseService.isAvailable) {
+      this.loadFromLocalStorage();
+      this.render();
+    } else {
+      this.showLoading('Загрузка из облака...');
+      firebaseService.subscribeToAnime((animeList) => {
+        this.animeList = animeList || [];
+        this.saveToLocal();
+        this.render();
+        this.hideLoading();
+        this.updateLastSync();
+      });
     }
-  
-    isValidUrl(string) {
-      try { new URL(string); return true; } catch (_) { return false; }
+  }
+
+  cacheDOM() {
+    this.animeForm = document.getElementById('anime-form');
+    this.searchInput = document.getElementById('search-anime');
+    this.cancelEditBtn = document.getElementById('cancel-edit');
+    this.titleRuInput = document.getElementById('anime-title-ru');
+    this.titleEnInput = document.getElementById('anime-title-en');
+    this.urlInput = document.getElementById('anime-url');
+    this.studioInput = document.getElementById('anime-studio');
+    this.yearInput = document.getElementById('anime-year');
+    this.episodesInput = document.getElementById('anime-episodes');
+    this.statusSelect = document.getElementById('anime-status');
+    this.personalNotesInput = document.getElementById('anime-personal-notes');
+    this.watchingList = document.getElementById('watching-list');
+    this.wantList = document.getElementById('want-list');
+    this.watchedList = document.getElementById('watched-list');
+    this.otherList = document.getElementById('other-list');
+    this.emptyState = document.getElementById('empty-state');
+    this.totalAnimeSpan = document.getElementById('total-anime');
+    this.totalAnimeHeader = document.getElementById('total-anime-header');
+    this.watchingCountSpan = document.getElementById('watching-count');
+    this.wantCountSpan = document.getElementById('want-count');
+    this.watchedCountSpan = document.getElementById('watched-count');
+    this.otherCountSpan = document.getElementById('other-count');
+    this.wantCountHeader = document.getElementById('want-count-header');
+    this.avgRatingSpan = document.getElementById('avg-rating');
+    this.uniqueStudiosSpan = document.getElementById('unique-studios');
+    this.totalHoursSpan = document.getElementById('total-hours');
+    this.totalEpisodesSpan = document.getElementById('total-episodes');
+    this.watchedPercent = document.getElementById('watched-percent');
+    this.watchedBar = document.getElementById('watched-bar');
+    this.wantBar = document.getElementById('want-bar');
+    this.heroGreeting = document.getElementById('hero-greeting');
+    this.columnsView = document.getElementById('columns-view');
+    this.gridView = document.getElementById('grid-view');
+    this.listView = document.getElementById('list-view');
+    this.achievementsList = document.getElementById('achievements-list');
+    this.detailModal = document.getElementById('anime-detail-modal');
+    this.detailContainer = document.querySelector('.anime-detail-container');
+    this.randomResult = document.getElementById('random-result');
+    this.filterStatusEl = document.getElementById('filter-status');
+    this.filterGenreEl = document.getElementById('filter-genre');
+    this.filterVoiceEl = document.getElementById('filter-voice');
+    this.sortSelect = document.getElementById('sort-select');
+    this.sortOrderBtn = document.getElementById('sort-order-btn');
+    this.exportBtn = document.getElementById('export-btn');
+    this.importBtn = document.getElementById('import-btn');
+    this.importFile = document.getElementById('import-file');
+  }
+
+  bindEvents() {
+    this.animeForm.addEventListener('submit', (e) => this.handleSubmit(e));
+    this.searchInput.addEventListener('input', () => { this.pages = {}; this.render(); });
+    this.cancelEditBtn.addEventListener('click', () => this.cancelEdit());
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => this.switchView(e));
+    });
+    document.getElementById('random-anime-btn').addEventListener('click', () => this.showRandomAnime());
+    this.detailModal.querySelectorAll('.close').forEach(btn => {
+      btn.addEventListener('click', () => { this.detailModal.style.display = 'none'; });
+    });
+    window.addEventListener('click', (e) => {
+      if (e.target === this.detailModal) this.detailModal.style.display = 'none';
+    });
+    this.filterStatusEl.addEventListener('change', () => {
+      this.filterStatus = this.filterStatusEl.value;
+      this.pages = {};
+      this.render();
+    });
+    this.filterGenreEl.addEventListener('change', () => {
+      this.filterGenre = this.filterGenreEl.value;
+      this.pages = {};
+      this.render();
+    });
+    this.filterVoiceEl.addEventListener('change', () => {
+      this.filterVoice = this.filterVoiceEl.value;
+      this.pages = {};
+      this.render();
+    });
+    this.sortSelect.addEventListener('change', () => {
+      this.sortField = this.sortSelect.value;
+      this.pages = {};
+      this.render();
+    });
+    this.sortOrderBtn.addEventListener('click', () => {
+      this.sortAsc = !this.sortAsc;
+      this.sortOrderBtn.textContent = this.sortAsc ? '⬆️ Возр.' : '⬇️ Убыв.';
+      this.pages = {};
+      this.render();
+    });
+    this.exportBtn.addEventListener('click', () => this.exportData());
+    this.importBtn.addEventListener('click', () => this.importFile.click());
+    this.importFile.addEventListener('change', (e) => this.importData(e));
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('load-more-btn')) {
+        const status = e.target.dataset.status;
+        if (!this.pages[status]) this.pages[status] = 1;
+        this.pages[status]++;
+        this.renderColumn(status);
+      }
+    });
+    document.getElementById('logout-btn').addEventListener('click', () => this.logout());
+  }
+
+  async logout() {
+    if (!confirm('Выйти из аккаунта?')) return;
+    if (firebaseService.isAvailable && !this.isGuest) {
+      await firebaseService.logout();
     }
-  
-    editAnime(id) {
-      const anime = this.animeList.find(a => a.id === id);
-      if (!anime) return;
-      this.titleRuInput.value = anime.title || '';
-      this.titleEnInput.value = anime.titleEn || '';
-      this.urlInput.value = anime.url || '';
-      this.studioInput.value = anime.studio !== 'Не указана' ? anime.studio : '';
-      this.yearInput.value = anime.year !== 'Не указан' ? anime.year : '';
-      this.episodesInput.value = anime.episodes !== '?' ? anime.episodes : '';
-      this.statusSelect.value = anime.status || 'want';
-      this.personalNotesInput.value = anime.notes || '';
-      
-      if (anime.genre && anime.genre !== 'Не указан') {
-        const genres = anime.genre.split(',').map(g => g.trim());
-        this.selectedGenres = [];
-        document.querySelectorAll('.genre-tag').forEach(tag => {
-          const genreKey = tag.dataset.genre;
-          if (genres.includes(genreKey)) {
-            tag.classList.add('selected');
-            this.selectedGenres.push(genreKey);
-          } else {
-            tag.classList.remove('selected');
-          }
+    localStorage.removeItem('guestUser');
+    document.getElementById('page-main').classList.remove('active');
+    document.getElementById('page-register').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  setupRatingStars() {
+    const starsContainer = document.getElementById('rating-stars');
+    if (!starsContainer) return;
+    starsContainer.innerHTML = '';
+    for (let i = 1; i <= 10; i++) {
+      const star = document.createElement('span');
+      star.innerHTML = '☆';
+      star.dataset.rating = i;
+      star.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const rating = parseInt(e.target.dataset.rating);
+        document.querySelectorAll('#rating-stars span').forEach((s, index) => {
+          s.innerHTML = index < rating ? '★' : '☆';
         });
-      } else {
-        this.selectedGenres = [];
-        document.querySelectorAll('.genre-tag').forEach(tag => tag.classList.remove('selected'));
-      }
-      
-      if (anime.voices && Array.isArray(anime.voices)) {
-        this.selectedVoices = [...anime.voices];
-      } else {
-        this.selectedVoices = [];
-      }
-      this.renderSelectedVoices();
-      this.updateVoiceToggleText();
-      this.renderVoiceList();
-      
-      if (anime.rating) {
-        document.querySelectorAll('#rating-stars span').forEach((star, index) => {
-          star.innerHTML = index < anime.rating ? '★' : '☆';
-        });
-        this.selectedRating = anime.rating;
-      } else {
-        this.selectedRating = null;
-        document.querySelectorAll('#rating-stars span').forEach(star => { star.innerHTML = '☆'; });
-      }
-      
-      this.currentEditId = id;
-      this.cancelEditBtn.style.display = 'inline-block';
-      this.animeForm.scrollIntoView({ behavior: 'smooth' });
+        this.selectedRating = rating;
+      });
+      starsContainer.appendChild(star);
     }
-  
-    cancelEdit() {
-      this.currentEditId = null;
-      this.resetForm();
+  }
+
+  setupGenreTags() {
+    const genreTags = document.getElementById('genre-tags');
+    if (!genreTags) return;
+    const genres = ['shonen', 'shojo', 'seinen', 'slice-of-life', 'fantasy', 'scifi', 'romance', 'comedy', 'drama', 'horror'];
+    const genreNames = {
+      'shonen': '🔥 Сёнэн', 'shojo': '💖 Сёдзё', 'seinen': '🥋 Сэйнэн',
+      'slice-of-life': '☕ Повседневность', 'fantasy': '⚔️ Фэнтези',
+      'scifi': '🚀 Sci-Fi', 'romance': '💕 Романтика', 'comedy': '😄 Комедия',
+      'drama': '🎭 Драма', 'horror': '👻 Хоррор'
+    };
+    genreTags.innerHTML = '';
+    this.selectedGenres = [];
+    genres.forEach(genre => {
+      const tag = document.createElement('span');
+      tag.className = 'genre-tag';
+      tag.textContent = genreNames[genre];
+      tag.dataset.genre = genre;
+      tag.addEventListener('click', () => {
+        tag.classList.toggle('selected');
+        if (tag.classList.contains('selected')) {
+          this.selectedGenres.push(genre);
+        } else {
+          this.selectedGenres = this.selectedGenres.filter(g => g !== genre);
+        }
+      });
+      genreTags.appendChild(tag);
+    });
+  }
+
+  setupVoiceSelector() {
+    this.voiceToggle = document.getElementById('voice-toggle');
+    this.voiceDropdown = document.getElementById('voice-dropdown');
+    this.voiceList = document.getElementById('voice-list');
+    this.voiceSearch = document.getElementById('voice-search');
+    this.voiceToggleText = document.getElementById('voice-toggle-text');
+    this.selectedVoicesDisplay = document.getElementById('selected-voices-display');
+    
+    this.renderVoiceList();
+    
+    this.voiceToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.voiceDropdown.classList.toggle('open');
+      this.voiceToggle.classList.toggle('open');
+      if (this.voiceDropdown.classList.contains('open')) {
+        this.voiceSearch.focus();
+      }
+    });
+    
+    this.voiceSearch.addEventListener('input', () => {
+      this.renderVoiceList(this.voiceSearch.value.toLowerCase());
+    });
+    
+    this.voiceSearch.addEventListener('click', (e) => e.stopPropagation());
+    this.voiceDropdown.addEventListener('click', (e) => e.stopPropagation());
+    
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.voice-selector-wrapper')) {
+        this.voiceDropdown.classList.remove('open');
+        this.voiceToggle.classList.remove('open');
+      }
+    });
+  }
+
+  renderVoiceList(filter = '') {
+    const filtered = VOICE_DATABASE.filter(v => 
+      v.name.toLowerCase().includes(filter) || 
+      v.desc.toLowerCase().includes(filter)
+    );
+    
+    this.voiceList.innerHTML = filtered.map(voice => `
+      <div class="voice-option ${this.selectedVoices.includes(voice.id) ? 'selected' : ''}" data-voice-id="${voice.id}">
+        <span class="voice-option-icon">${this.escapeHtml(voice.icon)}</span>
+        <div class="voice-option-info">
+          <span class="voice-option-name">${this.escapeHtml(voice.name)}</span>
+          <span class="voice-option-desc">${this.escapeHtml(voice.desc)}</span>
+        </div>
+        <span class="voice-option-check">✓</span>
+      </div>
+    `).join('');
+    
+    this.voiceList.querySelectorAll('.voice-option').forEach(option => {
+      option.addEventListener('click', () => {
+        const voiceId = option.dataset.voiceId;
+        this.toggleVoice(voiceId);
+      });
+    });
+  }
+
+  toggleVoice(voiceId) {
+    if (this.selectedVoices.includes(voiceId)) {
+      this.selectedVoices = this.selectedVoices.filter(v => v !== voiceId);
+    } else {
+      this.selectedVoices.push(voiceId);
     }
-  
-    async deleteAnime(id) {
-      if (confirm('🗑️ Удалить это аниме?')) {
-        this.animeList = this.animeList.filter(anime => anime.id !== id);
+    this.renderVoiceList(this.voiceSearch.value.toLowerCase());
+    this.renderSelectedVoices();
+    this.updateVoiceToggleText();
+  }
+
+  removeVoice(voiceId) {
+    this.selectedVoices = this.selectedVoices.filter(v => v !== voiceId);
+    this.renderVoiceList(this.voiceSearch.value.toLowerCase());
+    this.renderSelectedVoices();
+    this.updateVoiceToggleText();
+  }
+
+  renderSelectedVoices() {
+    this.selectedVoicesDisplay.innerHTML = this.selectedVoices.map(voiceId => {
+      const voice = VOICE_DATABASE.find(v => v.id === voiceId);
+      if (!voice) return '';
+      return `
+        <span class="selected-voice-tag">
+          ${this.escapeHtml(voice.icon)} ${this.escapeHtml(voice.name)}
+          <span class="remove-voice" data-voice-id="${voice.id}">×</span>
+        </span>
+      `;
+    }).join('');
+    
+    this.selectedVoicesDisplay.querySelectorAll('.remove-voice').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.removeVoice(btn.dataset.voiceId);
+      });
+    });
+  }
+
+  updateVoiceToggleText() {
+    if (this.selectedVoices.length === 0) {
+      this.voiceToggleText.textContent = '🎙️ Выбери озвучку...';
+    } else if (this.selectedVoices.length === 1) {
+      const voice = VOICE_DATABASE.find(v => v.id === this.selectedVoices[0]);
+      this.voiceToggleText.textContent = `${voice.icon} ${voice.name}`;
+    } else {
+      this.voiceToggleText.textContent = `🎙️ Выбрано: ${this.selectedVoices.length}`;
+    }
+  }
+
+  setupVoiceFilter() {
+    this.filterVoiceEl.innerHTML = '<option value="all">Все озвучки</option>' +
+      VOICE_DATABASE.map(v => `<option value="${v.id}">${v.icon} ${v.name}</option>`).join('');
+  }
+
+  getVoiceName(voiceId) {
+    const voice = VOICE_DATABASE.find(v => v.id === voiceId);
+    return voice ? `${voice.icon} ${voice.name}` : voiceId;
+  }
+
+  getStorageKey() {
+    return this.isGuest ? 'animeList_guest' : `animeList_${this.user.uid}`;
+  }
+
+  loadFromLocalStorage() {
+    const key = this.getStorageKey();
+    const saved = localStorage.getItem(key);
+    if (saved) {
+      try {
+        this.animeList = JSON.parse(saved);
+        console.log('📂 Загружено из localStorage:', this.animeList.length, 'тайтлов');
+      } catch (e) {
+        this.animeList = [];
+      }
+    } else if (this.animeList.length === 0) {
+      this.animeList = [
+        { id: 1, title: 'Атака титанов', titleEn: 'Shingeki no Kyojin', episodes: '87', status: 'watched', genre: 'shonen, drama', rating: 10, studio: 'MAPPA', year: '2023', voices: ['anilibria', 'jam'], dateAdded: '10.02.2024' },
+        { id: 2, title: 'Магическая битва', titleEn: 'Jujutsu Kaisen', episodes: '47', status: 'watching', genre: 'shonen, fantasy', rating: 9, studio: 'MAPPA', year: '2023', voices: ['anilibria'], dateAdded: '01.03.2024' },
+        { id: 3, title: 'Фрирен', titleEn: 'Sousou no Frieren', episodes: '28', status: 'watched', genre: 'fantasy, drama', rating: 10, studio: 'Madhouse', year: '2024', voices: ['sovetromantica', 'anidub'], dateAdded: '01.04.2024' },
+        { id: 4, title: 'Человек-бензопила', titleEn: 'Chainsaw Man', episodes: '12', status: 'want', genre: 'shonen, horror', rating: 8, studio: 'MAPPA', year: '2022', voices: ['anilibria'], dateAdded: '15.03.2024' }
+      ];
+      this.saveToLocal();
+    }
+  }
+
+  saveToLocal() {
+    const key = this.getStorageKey();
+    localStorage.setItem(key, JSON.stringify(this.animeList));
+  }
+
+  async saveAnime() {
+    this.saveToLocal();
+    this.updateStats();
+    this.updateAchievements();
+    
+    if (!this.isGuest && firebaseService.isAvailable && !this.isSyncing) {
+      this.isSyncing = true;
+      const success = await firebaseService.saveAnime(this.animeList);
+      this.isSyncing = false;
+      if (success) {
+        this.updateLastSync();
+        console.log('✅ Синхронизация с облаком успешна');
+      } else {
+        console.warn('⚠️ Не удалось синхронизировать с облаком');
+      }
+    }
+  }
+
+  updateLastSync() {
+    const el = document.getElementById('last-sync');
+    if (el) {
+      const now = new Date();
+      el.textContent = 'Последняя: ' + now.toLocaleTimeString('ru-RU');
+    }
+  }
+
+  displayUserInfo() {
+    const username = this.user?.displayName || this.user?.username || 'Гость';
+    if (this.heroGreeting) this.heroGreeting.textContent = `С возвращением, ${username}!`;
+    
+    const badge = document.getElementById('nav-cloud-badge');
+    if (badge) {
+      if (this.isGuest || !firebaseService.isAvailable) {
+        badge.innerHTML = '<span class="cloud-dot" style="background:#feca57"></span><span>💾 Локально</span>';
+        document.getElementById('cloud-info').textContent = 'Локальное хранение';
+      } else {
+        badge.innerHTML = '<span class="cloud-dot connected"></span><span>☁️ Cloud</span>';
+        document.getElementById('cloud-info').textContent = 'Синхронизация активна';
+      }
+    }
+    
+    const level = this.calculateLevel();
+    const levelBadge = document.querySelector('.level-badge');
+    if (levelBadge) levelBadge.textContent = `LVL ${level.level}`;
+    const expFill = document.querySelector('.exp-fill');
+    if (expFill) expFill.style.width = `${level.progress}%`;
+  }
+
+  parseEpisodes(episodesStr) {
+    if (!episodesStr) return 0;
+    let eps = 0;
+    if (episodesStr.includes('+')) eps = parseInt(episodesStr) || 0;
+    else if (episodesStr.includes('-')) eps = parseInt(episodesStr.split('-')[1]) || 0;
+    else eps = parseInt(episodesStr) || 0;
+    return eps;
+  }
+
+  calculateStats() {
+    const stats = { totalAnime: this.animeList.length, totalEpisodes: 0, totalHours: 0, avgRating: 0, studios: new Set() };
+    let ratingSum = 0, ratingCount = 0;
+    this.animeList.forEach(anime => {
+      const eps = this.parseEpisodes(anime.episodes);
+      stats.totalEpisodes += eps;
+      stats.totalHours += eps * 24 / 60;
+      if (anime.rating) { ratingSum += parseInt(anime.rating); ratingCount++; }
+      if (anime.studio && anime.studio !== 'Не указана') stats.studios.add(anime.studio);
+    });
+    stats.avgRating = ratingCount ? (ratingSum / ratingCount).toFixed(1) : '0.0';
+    stats.uniqueStudios = stats.studios.size;
+    if (this.totalHoursSpan) this.totalHoursSpan.textContent = Math.round(stats.totalHours);
+    if (this.totalEpisodesSpan) this.totalEpisodesSpan.textContent = stats.totalEpisodes;
+    if (this.avgRatingSpan) this.avgRatingSpan.textContent = stats.avgRating;
+    if (this.uniqueStudiosSpan) this.uniqueStudiosSpan.textContent = stats.uniqueStudios;
+    if (this.totalAnimeHeader) this.totalAnimeHeader.textContent = stats.totalAnime;
+    return stats;
+  }
+
+  updateStats() {
+    const watching = this.animeList.filter(a => a.status === 'watching').length;
+    const want = this.animeList.filter(a => a.status === 'want').length;
+    const watched = this.animeList.filter(a => a.status === 'watched').length;
+    const other = this.animeList.filter(a => ['dropped', 'onhold', 'rewatching'].includes(a.status)).length;
+    const total = this.animeList.length;
+    if (this.totalAnimeSpan) this.totalAnimeSpan.textContent = total;
+    if (this.watchingCountSpan) this.watchingCountSpan.textContent = watching;
+    if (this.wantCountSpan) this.wantCountSpan.textContent = want;
+    if (this.watchedCountSpan) this.watchedCountSpan.textContent = watched;
+    if (this.otherCountSpan) this.otherCountSpan.textContent = other;
+    if (this.wantCountHeader) this.wantCountHeader.textContent = want;
+    if (this.watchedPercent) {
+      const percent = total ? Math.round((watched / total) * 100) : 0;
+      this.watchedPercent.textContent = percent + '%';
+      if (this.watchedBar) this.watchedBar.style.width = percent + '%';
+    }
+    if (this.wantBar) {
+      const wantPercent = total ? Math.round((want / total) * 100) : 0;
+      this.wantBar.style.width = wantPercent + '%';
+    }
+    this.calculateStats();
+  }
+
+  getFilteredAndSorted() {
+    let list = [...this.animeList];
+    const term = this.searchInput.value.toLowerCase().trim();
+    if (term) {
+      list = list.filter(a =>
+        a.title.toLowerCase().includes(term) ||
+        (a.titleEn && a.titleEn.toLowerCase().includes(term)) ||
+        (a.notes && a.notes.toLowerCase().includes(term))
+      );
+    }
+    if (this.filterStatus !== 'all') list = list.filter(a => a.status === this.filterStatus);
+    if (this.filterGenre !== 'all') {
+      list = list.filter(a => {
+        if (!a.genre) return false;
+        return a.genre.split(',').map(g => g.trim()).includes(this.filterGenre);
+      });
+    }
+    if (this.filterVoice !== 'all') {
+      list = list.filter(a => {
+        if (!a.voices || !Array.isArray(a.voices)) return false;
+        return a.voices.includes(this.filterVoice);
+      });
+    }
+    const field = this.sortField;
+    const asc = this.sortAsc;
+    list.sort((a, b) => {
+      let valA = a[field] || '';
+      let valB = b[field] || '';
+      if (field === 'rating' || field === 'year') {
+        valA = parseInt(valA) || 0;
+        valB = parseInt(valB) || 0;
+      } else {
+        valA = valA.toString().toLowerCase();
+        valB = valB.toString().toLowerCase();
+      }
+      if (valA < valB) return asc ? -1 : 1;
+      if (valA > valB) return asc ? 1 : -1;
+      return 0;
+    });
+    return list;
+  }
+
+  getPaginated(list, status, page) {
+    const start = (page - 1) * this.pageSize;
+    return list.slice(start, start + this.pageSize);
+  }
+
+  renderVoiceTags(anime) {
+    if (!anime.voices || !Array.isArray(anime.voices) || anime.voices.length === 0) return '';
+    return anime.voices.map(vId => {
+      const voice = VOICE_DATABASE.find(v => v.id === vId);
+      if (!voice) return '';
+      return `<span class="voice-tag-small">${this.escapeHtml(voice.icon)} ${this.escapeHtml(voice.name)}</span>`;
+    }).join('');
+  }
+
+  renderColumn(status) {
+    const containerMap = { 'watching': 'watching-list', 'want': 'want-list', 'watched': 'watched-list', 'other': 'other-list' };
+    const container = document.getElementById(containerMap[status]);
+    if (!container) return;
+    let filtered = this.getFilteredAndSorted();
+    if (status === 'other') filtered = filtered.filter(a => ['dropped', 'onhold', 'rewatching'].includes(a.status));
+    else filtered = filtered.filter(a => a.status === status);
+    const totalItems = filtered.length;
+    const currentPage = this.pages[status] || 1;
+    const paginated = this.getPaginated(filtered, status, currentPage);
+    const hasMore = currentPage * this.pageSize < totalItems;
+    if (paginated.length === 0 && currentPage === 1) {
+      container.innerHTML = '<div class="empty-column">✨ Пока ничего нет</div>';
+      return;
+    }
+    container.innerHTML = paginated.map(anime => `
+      <div class="anime-card" data-id="${anime.id}">
+        <div class="anime-card-header" onclick="animeLibrary.viewAnimeDetails(${anime.id})">
+          <h3>${this.escapeHtml(anime.title)}</h3>
+          <span class="anime-status-badge">
+            ${anime.status === 'watching' ? '📺' : anime.status === 'want' ? '⏳' : anime.status === 'watched' ? '✅' : '🔄'}
+          </span>
+        </div>
+        <div class="anime-card-info" onclick="animeLibrary.viewAnimeDetails(${anime.id})">
+          <p><span class="info-label">📺 Серий:</span> ${this.escapeHtml(anime.episodes)}</p>
+          ${anime.genre ? `<p><span class="info-label">🎭 Жанры:</span> ${anime.genre.split(',').map(g => `<span class="genre-tag-small">${this.escapeHtml(g.trim())}</span>`).join('')}</p>` : ''}
+          ${anime.voices && anime.voices.length ? `<p><span class="info-label">🎙️ Озвучка:</span> ${this.renderVoiceTags(anime)}</p>` : ''}
+          ${anime.rating ? `<p><span class="info-label">⭐ Оценка:</span> <span class="rating-stars-small">${'★'.repeat(anime.rating)}${'☆'.repeat(10-anime.rating)}</span></p>` : ''}
+          ${anime.studio && anime.studio !== 'Не указана' ? `<p><span class="info-label">🎬 Студия:</span> ${this.escapeHtml(anime.studio)}</p>` : ''}
+          ${anime.url ? `<div style="margin:8px 0"><a href="${this.escapeHtml(anime.url)}" target="_blank" class="anime-link" onclick="event.stopPropagation()">🔗 Смотреть</a></div>` : ''}
+          ${anime.notes ? `<p class="anime-comment">💬 ${this.escapeHtml(anime.notes)}</p>` : ''}
+        </div>
+        <div class="anime-actions" onclick="event.stopPropagation()">
+          <button class="edit-btn" onclick="animeLibrary.editAnime(${anime.id})">✏️ Править</button>
+          <button class="delete-btn" onclick="animeLibrary.deleteAnime(${anime.id})">🗑️</button>
+        </div>
+      </div>
+    `).join('') + (hasMore ? `<button class="load-more-btn" data-status="${status}">Загрузить ещё (${totalItems - currentPage * this.pageSize} осталось)</button>` : '');
+  }
+
+  render() {
+    ['watching', 'want', 'watched', 'other'].forEach(s => { if (!this.pages[s]) this.pages[s] = 1; });
+    this.renderColumn('watching');
+    this.renderColumn('want');
+    this.renderColumn('watched');
+    this.renderColumn('other');
+    const total = this.getFilteredAndSorted().length;
+    if (this.emptyState) this.emptyState.style.display = total === 0 ? 'block' : 'none';
+    this.updateStats();
+    if (this.currentView === 'grid') this.renderGridView();
+    if (this.currentView === 'list') this.renderListView();
+  }
+
+  renderGridView() {
+    if (!this.gridView) return;
+    const list = this.getFilteredAndSorted();
+    if (list.length === 0) {
+      this.gridView.innerHTML = '<div class="empty-state"><p>📭 Ничего не найдено</p></div>';
+      return;
+    }
+    this.gridView.innerHTML = list.map(anime => `
+      <div class="grid-item" onclick="animeLibrary.viewAnimeDetails(${anime.id})">
+        <h3>${this.escapeHtml(anime.title)}</h3>
+        <p>${this.escapeHtml(anime.episodes)} сер.</p>
+        ${anime.rating ? `<span class="rating">${'★'.repeat(anime.rating)}</span>` : ''}
+      </div>
+    `).join('');
+  }
+
+  renderListView() {
+    if (!this.listView) return;
+    const list = this.getFilteredAndSorted();
+    if (list.length === 0) {
+      this.listView.innerHTML = '<div class="empty-state"><p>📭 Ничего не найдено</p></div>';
+      return;
+    }
+    const statusLabels = { watching: '📺 Смотрю', want: '⏳ Хочу', watched: '✅ Просмотрено', rewatching: '🔄 Пересматриваю', dropped: '⛔ Брошено', onhold: '⏸️ На паузе' };
+    this.listView.innerHTML = `
+      <table class="anime-table">
+        <thead><tr><th>Название</th><th>Статус</th><th>Серии</th><th>Озвучка</th><th>Оценка</th><th>Ссылка</th><th></th></tr></thead>
+        <tbody>
+          ${list.map(anime => `
+            <tr>
+              <td>${this.escapeHtml(anime.title)}</td>
+              <td><span class="status-badge ${anime.status}">${statusLabels[anime.status] || anime.status}</span></td>
+              <td>${this.escapeHtml(anime.episodes)}</td>
+              <td>${anime.voices && anime.voices.length ? anime.voices.map(v => this.getVoiceName(v)).join(', ') : '-'}</td>
+              <td>${anime.rating ? '★'.repeat(anime.rating) : '-'}</td>
+              <td>${anime.url ? `<a href="${this.escapeHtml(anime.url)}" target="_blank">🔗</a>` : '-'}</td>
+              <td>
+                <button class="edit-btn" onclick="animeLibrary.editAnime(${anime.id})">✏️</button>
+                <button class="delete-btn" onclick="animeLibrary.deleteAnime(${anime.id})">🗑️</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  showNotification(msg, type = 'success') {
+    const colors = { success: '#4ecdc4', error: '#ff6b6b', info: '#54a0ff' };
+    const notif = document.createElement('div');
+    notif.className = 'custom-notification';
+    notif.textContent = msg;
+    notif.style.background = colors[type] || colors.success;
+    document.body.appendChild(notif);
+    setTimeout(() => {
+      notif.style.opacity = '0';
+      notif.style.transform = 'translateX(100px)';
+      notif.style.transition = 'all 0.3s';
+      setTimeout(() => notif.remove(), 300);
+    }, 2500);
+  }
+
+  showLoading(text) {
+    document.getElementById('loading-text').textContent = text || 'Загрузка...';
+    document.getElementById('loading-overlay').classList.add('active');
+  }
+  hideLoading() {
+    document.getElementById('loading-overlay').classList.remove('active');
+  }
+
+  exportData() {
+    const data = {
+      version: '2.0',
+      exportDate: new Date().toISOString(),
+      user: { username: this.user?.displayName || this.user?.username || 'Guest' },
+      anime: this.animeList
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `animeverse_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    this.showNotification(`📤 Экспортировано ${this.animeList.length} тайтлов!`);
+  }
+
+  importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        let importedList = [];
+        if (Array.isArray(data)) importedList = data;
+        else if (data.anime && Array.isArray(data.anime)) importedList = data.anime;
+        else throw new Error('Неверный формат');
+        
+        const mode = confirm(`Найдено ${importedList.length} тайтлов.\n\nOK = Заменить коллекцию\nОтмена = Добавить к существующей`);
+        if (mode) {
+          this.animeList = importedList;
+        } else {
+          const existingIds = new Set(this.animeList.map(a => a.id));
+          importedList.forEach(a => {
+            if (!existingIds.has(a.id)) this.animeList.push(a);
+            else {
+              a.id = Date.now() + Math.random();
+              this.animeList.push(a);
+            }
+          });
+        }
         await this.saveAnime();
         this.render();
-        this.showNotification('🗑️ Аниме удалено');
-        if (this.currentEditId === id) this.cancelEdit();
+        this.showNotification(`📥 Импортировано ${importedList.length} тайтлов!`);
+      } catch (err) {
+        this.showNotification('❌ Ошибка: ' + err.message, 'error');
       }
+    };
+    reader.readAsText(file);
+    this.importFile.value = '';
+  }
+
+  async handleSubmit(e) {
+    e.preventDefault();
+    const title = this.titleRuInput.value.trim();
+    if (!title) { this.showNotification('⚠️ Введите название!', 'error'); return; }
+    let url = this.urlInput ? this.urlInput.value.trim() : '';
+    if (url && !this.isValidUrl(url)) { this.showNotification('⚠️ Некорректная ссылка', 'error'); return; }
+    
+    const animeData = {
+      id: this.currentEditId || Date.now(),
+      title: title,
+      titleEn: this.titleEnInput ? this.titleEnInput.value.trim() : '',
+      url: url || null,
+      studio: this.studioInput ? this.studioInput.value.trim() || 'Не указана' : 'Не указана',
+      year: this.yearInput ? this.yearInput.value.trim() || 'Не указан' : 'Не указан',
+      episodes: this.episodesInput ? this.episodesInput.value.trim() || '?' : '?',
+      status: this.statusSelect ? this.statusSelect.value : 'want',
+      genre: this.selectedGenres.length ? this.selectedGenres.join(', ') : 'Не указан',
+      voices: [...this.selectedVoices],
+      rating: this.selectedRating || null,
+      notes: this.personalNotesInput ? this.personalNotesInput.value.trim() : '',
+      dateAdded: this.currentEditId ? (this.animeList.find(a => a.id === this.currentEditId)?.dateAdded || new Date().toLocaleDateString()) : new Date().toLocaleDateString(),
+      lastUpdated: new Date().toLocaleDateString()
+    };
+    
+    if (this.currentEditId) {
+      const index = this.animeList.findIndex(a => a.id === this.currentEditId);
+      if (index !== -1) {
+        this.animeList[index] = animeData;
+        this.showNotification('✅ Аниме обновлено!');
+      }
+      this.cancelEdit();
+    } else {
+      this.animeList.push(animeData);
+      this.showNotification('✨ Аниме добавлено!');
     }
-  
-    viewAnimeDetails(id) {
-      const anime = this.animeList.find(a => a.id === id);
-      if (!anime || !this.detailModal) return;
-      const statusLabels = { watching: '📺 Смотрю', want: ' Хочу', watched: '✅ Просмотрено', rewatching: '🔄 Пересматриваю', dropped: '⛔ Брошено', onhold: '⏸️ На паузе' };
-      
-      const voicesHtml = anime.voices && anime.voices.length 
-        ? anime.voices.map(v => this.getVoiceName(v)).join(', ')
-        : 'Не указана';
-      
-      this.detailContainer.innerHTML = `
-        <div class="anime-detail">
-          <h2>${this.escapeHtml(anime.title)}</h2>
-          ${anime.titleEn ? `<p><em>${this.escapeHtml(anime.titleEn)}</em></p>` : ''}
-          <p><strong>📊 Статус:</strong> ${statusLabels[anime.status] || anime.status}</p>
-          <p><strong>📺 Серий:</strong> ${this.escapeHtml(anime.episodes)}</p>
-          ${anime.genre && anime.genre !== 'Не указан' ? `<p><strong>🎭 Жанры:</strong> ${anime.genre.split(',').map(g => g.trim()).join(', ')}</p>` : ''}
-          <p><strong>️ Озвучка:</strong> ${voicesHtml}</p>
-          ${anime.rating ? `<p><strong>⭐ Оценка:</strong> <span style="color:#ffd700">${'★'.repeat(anime.rating)}${'☆'.repeat(10-anime.rating)}</span> (${anime.rating}/10)</p>` : ''}
-          ${anime.studio && anime.studio !== 'Не указана' ? `<p><strong>🎬 Студия:</strong> ${this.escapeHtml(anime.studio)}</p>` : ''}
-          ${anime.year && anime.year !== 'Не указан' ? `<p><strong>📅 Год:</strong> ${this.escapeHtml(anime.year)}</p>` : ''}
-          ${anime.url ? `<p style="margin-top:15px"><strong> Ссылка:</strong><br><a href="${this.escapeHtml(anime.url)}" target="_blank" style="display:inline-block;margin-top:5px;padding:8px 15px;background:var(--primary);color:white;text-decoration:none;border-radius:50px">Перейти к просмотру ↗</a></p>` : ''}
-          ${anime.notes ? `<p><strong>📝 Заметки:</strong> ${this.escapeHtml(anime.notes)}</p>` : ''}
-          <p><small> Добавлено: ${anime.dateAdded || '—'}</small></p>
-        </div>
-      `;
-      this.detailModal.style.display = 'block';
+    await this.saveAnime();
+    this.render();
+    this.resetForm();
+  }
+
+  resetForm() {
+    this.animeForm.reset();
+    this.selectedRating = null;
+    this.selectedGenres = [];
+    this.selectedVoices = [];
+    this.currentEditId = null;
+    this.cancelEditBtn.style.display = 'none';
+    document.querySelectorAll('#rating-stars span').forEach(star => { star.innerHTML = '☆'; });
+    document.querySelectorAll('.genre-tag').forEach(tag => { tag.classList.remove('selected'); });
+    this.renderSelectedVoices();
+    this.updateVoiceToggleText();
+    this.renderVoiceList();
+  }
+
+  isValidUrl(string) {
+    try { new URL(string); return true; } catch (_) { return false; }
+  }
+
+  editAnime(id) {
+    const anime = this.animeList.find(a => a.id === id);
+    if (!anime) return;
+    this.titleRuInput.value = anime.title || '';
+    this.titleEnInput.value = anime.titleEn || '';
+    this.urlInput.value = anime.url || '';
+    this.studioInput.value = anime.studio !== 'Не указана' ? anime.studio : '';
+    this.yearInput.value = anime.year !== 'Не указан' ? anime.year : '';
+    this.episodesInput.value = anime.episodes !== '?' ? anime.episodes : '';
+    this.statusSelect.value = anime.status || 'want';
+    this.personalNotesInput.value = anime.notes || '';
+    
+    if (anime.genre && anime.genre !== 'Не указан') {
+      const genres = anime.genre.split(',').map(g => g.trim());
+      this.selectedGenres = [];
+      document.querySelectorAll('.genre-tag').forEach(tag => {
+        const genreKey = tag.dataset.genre;
+        if (genres.includes(genreKey)) {
+          tag.classList.add('selected');
+          this.selectedGenres.push(genreKey);
+        } else {
+          tag.classList.remove('selected');
+        }
+      });
+    } else {
+      this.selectedGenres = [];
+      document.querySelectorAll('.genre-tag').forEach(tag => tag.classList.remove('selected'));
     }
-  
-    updateAchievements() {
-      if (!this.achievementsList) return;
-      const achievements = [
-        { id: 'first', name: 'Первый шаг', icon: '👣', unlocked: this.animeList.length >= 1 },
-        { id: 'five', name: 'Пятёрка', icon: '', unlocked: this.animeList.length >= 5 },
-        { id: 'novice', name: 'Новичок', icon: '🌱', unlocked: this.animeList.length >= 10 },
-        { id: 'otaku', name: 'Отаку', icon: '🎌', unlocked: this.animeList.length >= 25 },
-        { id: 'master', name: 'Мастер', icon: '👑', unlocked: this.animeList.length >= 50 },
-        { id: 'legend', name: 'Легенда', icon: '🏆', unlocked: this.animeList.length >= 90 },
-        { id: 'rater', name: 'Критик', icon: '⭐', unlocked: this.animeList.filter(a => a.rating).length >= 5 },
-        { id: 'writer', name: 'Писатель', icon: '📝', unlocked: this.animeList.filter(a => a.notes).length >= 5 }
-      ];
-      this.achievementsList.innerHTML = achievements.map(ach => `
-        <div class="achievement-badge ${ach.unlocked ? '' : 'locked'}" title="${ach.name}">
-          <span style="font-size:24px">${ach.icon}</span>
-          <span class="achievement-name">${ach.name}</span>
-        </div>
-      `).join('');
+    
+    if (anime.voices && Array.isArray(anime.voices)) {
+      this.selectedVoices = [...anime.voices];
+    } else {
+      this.selectedVoices = [];
     }
-  
-    calculateLevel() {
-      const xp = this.animeList.length * 10 +
-                 this.animeList.filter(a => a.rating).length * 5 +
-                 this.animeList.filter(a => a.notes).length * 2;
-      const level = Math.floor(Math.sqrt(xp / 100)) + 1;
-      const nextLevelXP = Math.pow(level, 2) * 100;
-      const progress = Math.min((xp / nextLevelXP) * 100, 100);
-      return { level, progress };
+    this.renderSelectedVoices();
+    this.updateVoiceToggleText();
+    this.renderVoiceList();
+    
+    if (anime.rating) {
+      document.querySelectorAll('#rating-stars span').forEach((star, index) => {
+        star.innerHTML = index < anime.rating ? '★' : '☆';
+      });
+      this.selectedRating = anime.rating;
+    } else {
+      this.selectedRating = null;
+      document.querySelectorAll('#rating-stars span').forEach(star => { star.innerHTML = '☆'; });
     }
-  
-    showRandomAnime() {
-      if (this.animeList.length === 0) { this.showNotification('Сначала добавь аниме!', 'error'); return; }
-      const random = this.animeList[Math.floor(Math.random() * this.animeList.length)];
-      this.randomResult.innerHTML = `
-        <div class="random-anime-card">
-          <h4>${this.escapeHtml(random.title)}</h4>
-          <p>${this.escapeHtml(random.episodes)} сер.</p>
-          ${random.url ? `<a href="${this.escapeHtml(random.url)}" target="_blank">🔗 Смотреть</a>` : ''}
-        </div>
-      `;
-    }
-  
-    switchView(event) {
-      const view = event.target.dataset.view;
-      this.currentView = view;
-      document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-      this.columnsView.style.display = view === 'columns' ? 'grid' : 'none';
-      if (this.gridView) this.gridView.style.display = view === 'grid' ? 'grid' : 'none';
-      if (this.listView) this.listView.style.display = view === 'list' ? 'block' : 'none';
-      if (view === 'grid') this.renderGridView();
-      if (view === 'list') this.renderListView();
-    }
-  
-    escapeHtml(text) {
-      if (!text) return '';
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
+    
+    this.currentEditId = id;
+    this.cancelEditBtn.style.display = 'inline-block';
+    this.animeForm.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  cancelEdit() {
+    this.currentEditId = null;
+    this.resetForm();
+  }
+
+  async deleteAnime(id) {
+    if (confirm('🗑️ Удалить это аниме?')) {
+      this.animeList = this.animeList.filter(anime => anime.id !== id);
+      await this.saveAnime();
+      this.render();
+      this.showNotification('🗑️ Аниме удалено');
+      if (this.currentEditId === id) this.cancelEdit();
     }
   }
-  
-  // ============================================================
-  // 🚀 ЗАПУСК
-  // ============================================================
-  document.addEventListener('DOMContentLoaded', () => {
-    window.authManager = new AuthManager();
-  });
-  </script>
-  
+
+  viewAnimeDetails(id) {
+    const anime = this.animeList.find(a => a.id === id);
+    if (!anime || !this.detailModal) return;
+    const statusLabels = { watching: '📺 Смотрю', want: '⏳ Хочу', watched: '✅ Просмотрено', rewatching: '🔄 Пересматриваю', dropped: '⛔ Брошено', onhold: '⏸️ На паузе' };
+    
+    const voicesHtml = anime.voices && anime.voices.length 
+      ? anime.voices.map(v => this.getVoiceName(v)).join(', ')
+      : 'Не указана';
+    
+    this.detailContainer.innerHTML = `
+      <div class="anime-detail">
+        <h2>${this.escapeHtml(anime.title)}</h2>
+        ${anime.titleEn ? `<p><em>${this.escapeHtml(anime.titleEn)}</em></p>` : ''}
+        <p><strong>📊 Статус:</strong> ${statusLabels[anime.status] || anime.status}</p>
+        <p><strong>📺 Серий:</strong> ${this.escapeHtml(anime.episodes)}</p>
+        ${anime.genre && anime.genre !== 'Не указан' ? `<p><strong>🎭 Жанры:</strong> ${anime.genre.split(',').map(g => g.trim()).join(', ')}</p>` : ''}
+        <p><strong>🎙️ Озвучка:</strong> ${voicesHtml}</p>
+        ${anime.rating ? `<p><strong>⭐ Оценка:</strong> <span style="color:#ffd700">${'★'.repeat(anime.rating)}${'☆'.repeat(10-anime.rating)}</span> (${anime.rating}/10)</p>` : ''}
+        ${anime.studio && anime.studio !== 'Не указана' ? `<p><strong>🎬 Студия:</strong> ${this.escapeHtml(anime.studio)}</p>` : ''}
+        ${anime.year && anime.year !== 'Не указан' ? `<p><strong>📅 Год:</strong> ${this.escapeHtml(anime.year)}</p>` : ''}
+        ${anime.url ? `<p style="margin-top:15px"><strong>🔗 Ссылка:</strong><br><a href="${this.escapeHtml(anime.url)}" target="_blank" style="display:inline-block;margin-top:5px;padding:8px 15px;background:var(--primary);color:white;text-decoration:none;border-radius:50px">Перейти к просмотру ↗</a></p>` : ''}
+        ${anime.notes ? `<p><strong>📝 Заметки:</strong> ${this.escapeHtml(anime.notes)}</p>` : ''}
+        <p><small>📆 Добавлено: ${anime.dateAdded || '—'}</small></p>
+      </div>
+    `;
+    this.detailModal.style.display = 'block';
+  }
+
+  updateAchievements() {
+    if (!this.achievementsList) return;
+    const achievements = [
+      { id: 'first', name: 'Первый шаг', icon: '👣', unlocked: this.animeList.length >= 1 },
+      { id: 'five', name: 'Пятёрка', icon: '🌟', unlocked: this.animeList.length >= 5 },
+      { id: 'novice', name: 'Новичок', icon: '🌱', unlocked: this.animeList.length >= 10 },
+      { id: 'otaku', name: 'Отаку', icon: '🎌', unlocked: this.animeList.length >= 25 },
+      { id: 'master', name: 'Мастер', icon: '👑', unlocked: this.animeList.length >= 50 },
+      { id: 'legend', name: 'Легенда', icon: '🏆', unlocked: this.animeList.length >= 90 },
+      { id: 'rater', name: 'Критик', icon: '⭐', unlocked: this.animeList.filter(a => a.rating).length >= 5 },
+      { id: 'writer', name: 'Писатель', icon: '📝', unlocked: this.animeList.filter(a => a.notes).length >= 5 }
+    ];
+    this.achievementsList.innerHTML = achievements.map(ach => `
+      <div class="achievement-badge ${ach.unlocked ? '' : 'locked'}" title="${ach.name}">
+        <span style="font-size:24px">${ach.icon}</span>
+        <span class="achievement-name">${ach.name}</span>
+      </div>
+    `).join('');
+  }
+
+  calculateLevel() {
+    const xp = this.animeList.length * 10 +
+               this.animeList.filter(a => a.rating).length * 5 +
+               this.animeList.filter(a => a.notes).length * 2;
+    const level = Math.floor(Math.sqrt(xp / 100)) + 1;
+    const nextLevelXP = Math.pow(level, 2) * 100;
+    const progress = Math.min((xp / nextLevelXP) * 100, 100);
+    return { level, progress };
+  }
+
+  showRandomAnime() {
+    if (this.animeList.length === 0) { this.showNotification('Сначала добавь аниме!', 'error'); return; }
+    const random = this.animeList[Math.floor(Math.random() * this.animeList.length)];
+    this.randomResult.innerHTML = `
+      <div class="random-anime-card">
+        <h4>${this.escapeHtml(random.title)}</h4>
+        <p>${this.escapeHtml(random.episodes)} сер.</p>
+        ${random.url ? `<a href="${this.escapeHtml(random.url)}" target="_blank">🔗 Смотреть</a>` : ''}
+      </div>
+    `;
+  }
+
+  switchView(event) {
+    const view = event.target.dataset.view;
+    this.currentView = view;
+    document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    this.columnsView.style.display = view === 'columns' ? 'grid' : 'none';
+    if (this.gridView) this.gridView.style.display = view === 'grid' ? 'grid' : 'none';
+    if (this.listView) this.listView.style.display = view === 'list' ? 'block' : 'none';
+    if (view === 'grid') this.renderGridView();
+    if (view === 'list') this.renderListView();
+  }
+
+  escapeHtml(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+}
+
+// ============================================================
+// 🚀 ЗАПУСК
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  window.authManager = new AuthManager();
+});
+</script>
 
 </body>
 </html>
